@@ -7,9 +7,8 @@
 // phone (412x915, dark theme): no console errors, no uncaught exceptions, no broken local files,
 // no sideways scrolling on the phone. Requests to other hosts (Google Fonts) are answered with an
 // empty response, so the test never touches the internet.
-// On index.html it also checks the mobile menu, the "Work this queue" demo and that the demo form
-// never claims a send: with no endpoint wired up it says nothing was sent and only hands the request to the
-// visitor's e-mail app (one mailto: to admin@huddle.dental); it never POSTs or fetches anything.
+// On index.html it also checks the seven products and the Crew pilots, the film dialog, every product address (#product/<name>),
+// and that the old site's section links open the closest section. The site loads nothing from other hosts.
 import { createServer } from 'node:http';
 import { readFile, readdir, stat } from 'node:fs/promises';
 import { extname, join, normalize, dirname, sep } from 'node:path';
@@ -68,7 +67,8 @@ async function openPage(view, file) {
   page.on('request', (r) => { log.all.push(`${r.method()} ${r.url()}`); if (r.method() !== 'GET') log.posts.push(`${r.method()} ${r.url()}`); });
   page.on('response', (r) => { if (r.url().startsWith(BASE) && r.status() >= 400) log.errors.push(`HTTP ${r.status()} ${r.url().slice(BASE.length)}`); });
   // a mailto: hand-off to the e-mail app is aborted in a headless browser; that is the form working, not a failure
-  page.on('requestfailed', (r) => { if (!r.url().startsWith('mailto:')) log.errors.push(`failed: ${r.url()} ${r.failure()?.errorText}`); });
+  // a video the browser stops loading because the visitor moved on (a product page opened, the film closed) is cut off on purpose: not a failure
+  page.on('requestfailed', (r) => { if (r.url().startsWith('mailto:')) return; if (/\.mp4$/.test(r.url()) && r.failure()?.errorText === 'net::ERR_ABORTED') return; log.errors.push(`failed: ${r.url()} ${r.failure()?.errorText}`); });
   await page.goto(`${BASE}/${file}`, { waitUntil: 'load' });
   await page.waitForTimeout(300);
   return { context, page, log };
@@ -86,45 +86,44 @@ try {
       }
 
       if (file === 'index.html') {
-        // Mobile menu (phone) — opens, says so to screen readers, closes when a link is used.
-        if (view.name === 'phone') {
-          const btn = page.locator('#menuBtn');
-          check(await btn.isVisible(), `${where}: menu button not visible`);
-          await btn.click();
-          check((await btn.getAttribute('aria-expanded')) === 'true', `${where}: menu button aria-expanded not true after opening`);
-          check(await page.locator('#mobileMenu a').first().isVisible(), `${where}: mobile menu links not visible after opening`);
-          await page.locator('#mobileMenu a').first().click();
-          check((await page.locator('#mobileMenu').getAttribute('data-open')) === 'false', `${where}: mobile menu stays open after a link is used`);
+        // Home: the platform lists seven products, the outcomes and the questions are drawn, and nothing leaves the site.
+        check((await page.locator('#products a.prod').count()) === 7, `${where}: the platform should list seven products`);
+        check((await page.locator('.measureList .metric').count()) === 4, `${where}: the outcomes should list four measures`);
+        check(await page.locator('#questions details').count() >= 4, `${where}: the practice questions are missing`);
+        check((await page.locator('a.signin').first().getAttribute('href')) === 'https://app.huddle.dental', `${where}: the team sign-in does not point at the Huddle app`);
+        check(!(await page.content()).includes('demoForm'), `${where}: the old demo form is back`);
+        // The Crew pilots: Tally by default, Penny on request, each three steps, and the replay button steps through them.
+        const crew = page.locator('#crew');
+        await crew.scrollIntoViewIfNeeded();
+        check(/Tally/.test(await page.locator('#agentTitle').textContent()), `${where}: the Tally pilot should show first`);
+        await page.locator('#agents button', { hasText: 'Penny' }).click();
+        check(/Penny/.test(await page.locator('#agentTitle').textContent()), `${where}: the Penny pilot did not open`);
+        await page.locator('#replay').click();
+        check(/Step 2 of 3/.test(await page.locator('#runSteps').textContent()), `${where}: the replay button does not move to step 2`);
+        check(/Illustrative run/.test(await crew.textContent()), `${where}: the Crew run is not labeled illustrative`);
+        // The film opens in a dialog with captions and closes again.
+        await page.locator('[data-film]').first().click();
+        check(await page.locator('#film').evaluate((d) => d.open), `${where}: the film dialog did not open`);
+        check((await page.locator('#film track[kind="captions"]').count()) === 1, `${where}: the film has no captions track`);
+        await page.locator('#closeFilm').click();
+        check(!(await page.locator('#film').evaluate((d) => d.open)), `${where}: the film dialog did not close`);
+        // Every product page opens from its address, shows its sign-in and its three workflow steps, and back returns home.
+        for (const key of ['workspace', 'voice', 'callscore', 'hr', 'finance', 'pulse', 'crew']) {
+          await page.goto(`${BASE}/index.html#product/${key}`);
+          await page.waitForSelector('#productPage:not([hidden]) h1', { timeout: 5000 }).catch(() => {});
+          check(await page.locator('#productPage:not([hidden]) h1').count() === 1, `${where}: product page ${key} did not open`);
+          check((await page.locator('#productPage a.signin').count()) === 1, `${where}: product page ${key} has no team sign-in`);
+          check((await page.locator('#productPage .scenarioChoices button').count()) === 3, `${where}: product page ${key} should offer three workflow steps`);
+          check((await page.locator('#productPage video').getAttribute('src')) === `assets/${key}.mp4`, `${where}: product page ${key} does not play its own clip`);
         }
-
-        // "Work this queue" demo works every item and ends in its "Done" state.
-        const run = page.locator('#runQueue');
-        await run.scrollIntoViewIfNeeded();
-        await run.click();
-        const finished = await page.waitForFunction(() => /^Done/.test(document.querySelector('#runLabel').textContent), null, { timeout: 10000 }).then(() => true, () => false);
-        check(finished, `${where}: queue demo never reached its "Done" state`);
-        check(await page.evaluate(() => [...document.querySelectorAll('#demoList li')].every((li) => li.matches('.done, .human'))), `${where}: queue demo left items unworked`);
-
-        // Demo form: empty submit is refused; a filled submit never claims a send (no endpoint yet): it says so,
-        // shows no thank-you state, and its only request is one mailto: to admin@huddle.dental.
-        const form = page.locator('#demoForm');
-        await form.scrollIntoViewIfNeeded();
-        await form.locator('button[type="submit"]').click();
-        check((await form.getAttribute('data-sent')) === 'false', `${where}: empty demo form was accepted`);
-        check(await page.evaluate(() => document.activeElement && document.activeElement.id === 'f-first'), `${where}: empty submit does not move focus to the first missing field`);
-        await form.locator('#f-first').fill('Test');
-        await form.locator('#f-last').fill('Visitor 01');
-        await form.locator('#f-email').fill('test@example.com');
-        await form.locator('#f-org').fill('Sample Dental Group');
-        const before = log.all.length;
-        await form.locator('button[type="submit"]').click();
-        await page.waitForTimeout(1500); // long enough for a delayed fetch/beacon to show up
-        check((await form.getAttribute('data-sent')) === 'false', `${where}: demo form claims it was sent, but no endpoint is wired up`);
-        check(!(await form.locator('.ok').isVisible()), `${where}: thank-you message shown although nothing was sent`);
-        check(/Nothing was sent yet/.test(await page.locator('#formHelp').textContent()), `${where}: demo form does not say that nothing was sent`);
-        const after = log.all.slice(before);
-        check(after.length === 1 && after[0].startsWith('GET mailto:admin@huddle.dental?'), `${where}: demo form should only hand one mailto: to admin@huddle.dental, saw: ${after.join(', ') || 'nothing'}`);
-        check(new URL(page.url()).pathname === '/index.html', `${where}: demo form navigated away to ${page.url()}`);
+        await page.goBack();
+        await page.waitForTimeout(200);
+        // Links from the old site open the closest section.
+        for (const [old, want] of [['pricing', 'questions'], ['contact', 'questions'], ['products', 'platform'], ['security', 'questions']]) {
+          await page.goto(`${BASE}/index.html#${old}`);
+          await page.waitForTimeout(150);
+          check(new URL(page.url()).hash === '#' + want, `${where}: the old link #${old} should open #${want}, got ${new URL(page.url()).hash}`);
+        }
       }
 
       check(log.errors.length === 0, `${where}: ${log.errors.join(' | ')}`);
