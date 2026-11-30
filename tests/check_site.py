@@ -10,6 +10,7 @@ Checks every page in site/:
   - every local link and asset (href, src, CSS url()) is relative (the github.io copy lives under /bavan/),
     points at a file in site/, and every #anchor points at an id that exists on the target page;
   - no HTML element is self-closed (<div/> stays open in browsers; SVG/MathML may self-close).
+  - #product/<name> links must name a product page that site/site.js really draws;
 And the publishing files:
   - site/CNAME is exactly the live domain (changing it moves huddle.dental);
   - _headers, netlify.toml and vercel.json keep their security headers (X-Frame-Options, X-Content-Type-Options,
@@ -123,6 +124,21 @@ def resolve(ref, from_file):
     return target, frag
 
 
+def product_routes():
+    """The product pages site.js draws: the keys of its apps = {...} object."""
+    try:
+        with open(os.path.join(SITE, "site.js"), encoding="utf-8") as fh:
+            js = fh.read()
+    except OSError:
+        return set()
+    start = js.find("const apps={")
+    end = js.find("\n};", start)
+    return set(re.findall(r"^ ([a-z]+):\{name:", js[start:end], re.M)) if start >= 0 and end > start else set()
+
+
+ROUTES = product_routes()
+
+
 def main():
     problems = []
     pages = {}
@@ -151,6 +167,9 @@ def main():
                 problems.append(f"{rel}:{line}: \"{ref}\" points outside site/")
             elif not os.path.exists(target):
                 problems.append(f"{rel}:{line}: \"{ref}\" -> missing file {os.path.relpath(target, ROOT)}")
+            elif frag and frag.startswith("product/") and os.path.basename(target) == "index.html":
+                if frag[8:] not in ROUTES:  # #product/<name> is a page site.js draws (see apps = {...} in site/site.js), not an element id
+                    problems.append(f"{rel}:{line}: \"{ref}\" -> no product route \"{frag[8:]}\" in site/site.js")
             elif frag and target.endswith(".html") and frag not in pages[target].ids:
                 problems.append(f"{rel}:{line}: \"{ref}\" -> no id=\"{frag}\" on {os.path.relpath(target, ROOT)}")
 
