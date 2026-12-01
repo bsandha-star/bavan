@@ -134,12 +134,13 @@ button, input, select, textarea { font: inherit; }
 
 /* ---------- Hero ---------- */
 .hero { padding-block: 56px 88px; background: linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%); border-bottom: 1px solid var(--rule); }
-.hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 56px; align-items: center; }
-.hero__copy { display: grid; gap: 24px; align-content: center; }
+.hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 56px; align-items: start; }
+.hero__copy { display: grid; gap: 24px; align-content: start; padding-top: 48px; }
 .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
 .hero__apps { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
-.hero__apps a { display: block; border-radius: 8px; transition: transform 120ms var(--ease); }
-.hero__apps a:hover { transform: translateY(-2px); }
+.hero__apps a { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 3px 12px 3px 3px; border-radius: 10px; border: 1px solid var(--rule); background: var(--card); color: var(--ink-2); font-size: 0.875rem; font-weight: 500; text-decoration: none; transition: transform 120ms var(--ease), border-color 160ms; }
+.hero__apps a:hover { border-color: var(--rule-2); color: var(--ink); }
+.hero__apps a:hover { transform: translateY(-1px); }
 
 /* The queue demo: a Workspace card the visitor works */
 .queue { position: relative; display: grid; gap: 14px; padding: 20px; }
@@ -181,6 +182,8 @@ button, input, select, textarea { font: inherit; }
 .suite__group h3 { margin-bottom: 6px; color: var(--muted); font-size: 0.875rem; font-weight: 500; letter-spacing: 0; }
 .suite__app { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px; margin-inline: -10px; border-radius: 10px; color: var(--ink-2); text-decoration: none; font-size: 0.9375rem; line-height: 1.35; transition: background-color 160ms; }
 .suite__app b { display: block; color: var(--ink); font-size: 1.0625rem; font-weight: 600; }
+.suite__app small { display: block; width: fit-content; margin: 2px 0 4px; padding: 0 8px; border-radius: 999px; background: var(--paper-2); color: var(--muted); font-size: 0.75rem; font-weight: 500; }
+.suite__group--owner .suite__app small { background: var(--band-card); color: var(--band-muted); }
 .suite__app:hover { background: var(--paper-2); }
 .suite__group--owner { background: var(--band); border-color: var(--band); }
 .suite__group--owner h3, .suite__group--owner .suite__app, .suite__note { color: var(--band-muted); }
@@ -329,8 +332,12 @@ table { border-collapse: collapse; width: 100%; }
 .field textarea { resize: vertical; }
 .field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--focus); outline-offset: 0; border-color: transparent; }
 .field [aria-invalid="true"] { border-color: var(--error); box-shadow: 0 0 0 1px var(--error); }
+.field [aria-invalid="true"]:focus { outline-color: var(--error); }
+.form__help[data-missing] { color: var(--error); font-weight: 500; }
 .form .btn { justify-self: start; }
 .form__help { color: var(--muted); font-size: 0.9375rem; }
+.form__help:has(a) { padding: 12px 14px; border-radius: 10px; background: var(--todo-soft); color: var(--ink); font-weight: 500; }
+.nowrap { white-space: nowrap; }
 .form .ok { display: none; font-weight: 600; }
 .form[data-sent="true"] .fields { display: none; }
 .form[data-sent="true"] .ok { display: block; }
@@ -360,6 +367,7 @@ table { border-collapse: collapse; width: 100%; }
   .menu-btn { display: grid; }
   .mobile-menu[data-open="true"] { display: block; }
   .hero { padding-block: 32px 64px; }
+  .hero__copy { padding-top: 0; }
   .hero__grid, .app__grid, .pulse__grid, .split-head, .integrations, .faq__grid, .contact__grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .app--alt .app__copy { order: 0; }
   .split-head { margin-bottom: 32px; }

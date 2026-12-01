@@ -212,7 +212,12 @@
   var form = $('#demoForm');
   if (form) {
     /* a corrected field loses its invalid mark at once */
-    form.addEventListener('input', function (e) { if (e.target.hasAttribute('aria-invalid') && e.target.checkValidity()) e.target.removeAttribute('aria-invalid'); });
+    form.addEventListener('input', function (e) {
+      if (e.target.hasAttribute('aria-invalid') && e.target.checkValidity()) e.target.removeAttribute('aria-invalid');
+      /* once every field is fixed, the "fill in the marked fields" line goes back to the usual note */
+      var help = $('#formHelp');
+      if (help && help.dataset.missing && !form.querySelector('[aria-invalid="true"]')) { help.textContent = help.dataset.missing; delete help.dataset.missing; }
+    });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var required = $$('[required]', form), ok = true;
@@ -222,7 +227,12 @@
         if (!valid) ok = false;
       });
       var help = $('#formHelp');
-      if (!ok) { if (help) help.textContent = 'Fill in the marked fields: name, work email and practice.'; required.filter(function (f) { return !f.checkValidity(); })[0].focus(); return; }
+      if (!ok) {
+        var bad = required.filter(function (f) { return !f.checkValidity(); });
+        var names = bad.map(function (f) { var l = form.querySelector('label[for="' + f.id + '"]'); return l ? l.textContent.toLowerCase() : f.name; });
+        if (help) { if (!help.dataset.missing) help.dataset.missing = help.textContent; help.textContent = 'Please fill in: ' + names.join(', ') + '.'; }
+        bad[0].focus(); return;
+      }
       var endpoint = form.getAttribute('data-endpoint');
       if (form.dataset.busy) return;
       form.dataset.busy = '1'; setTimeout(function () { delete form.dataset.busy; }, 2000);
