@@ -54,8 +54,8 @@ Run from the repo root. Open http://127.0.0.1:8080/ . Google Fonts load from the
   keep their security headers.
 - `cd tests && npm ci && npx playwright install chromium && node smoke.mjs` (~10 s): every page at desktop
   1366×900 (light) and phone 412×915 (dark): no console errors or exceptions, no missing files, no sideways scroll on
-  the phone; on `index.html` the mobile menu, the queue demo (every item worked, "Done" state), and the demo form (empty submit refused, filled submit
-  shows the thank-you state and sends no request). Other hosts are stubbed, so it needs no network.
+  the phone; on `index.html` the suite map (8 apps, each tile -> its section), the logo file, the mobile menu, the queue demo (every item worked, "Done" state), and the demo form (empty submit refused, filled submit
+  says "Nothing was sent yet" and only hands one mailto: to admin@huddle.dental, no request). Other hosts are stubbed, so it needs no network.
 - Cloud sessions (Playwright's browser download is blocked): `cd tests && npm ci && PW_CHROMIUM=/opt/pw-browsers/chromium node smoke.mjs`.
 - CI: `.github/workflows/pr-tests.yml` runs both on every PR (Python 3.12, Node 22, no secrets).
 - Never weaken a check to get green. If `site/CNAME` is meant to change, the owner says so and the check changes in the same PR.

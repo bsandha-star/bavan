@@ -38,7 +38,7 @@ Search the HTML for `PLACEHOLDER` comments. The list:
 
 1. **Contact details** in the "Book a demo" card and footer: company name, address, phone, sales/support/legal emails (`hello@huddle.dental` etc. are made up).
 2. **Testimonials** (three quotes) in the "From the front office" section are illustrative, not real customers.
-3. **Demo form endpoint**: `assets/app.js` has a `TODO (launch)` where the form should POST (Formspree, Netlify Forms, HubSpot, or your own API). Right now it only shows the thank-you state.
+3. **Demo form endpoint**: `assets/app.js` has a `TODO (launch)` where the form should POST (Formspree, Netlify Forms, HubSpot, or your own API). Until then it says nothing was sent and opens the visitor's e-mail app addressed to admin@huddle.dental.
 4. **Privacy and Terms** pages are stubs.
 5. **Claims and outcomes** (hours saved, AR reduction, call recovery rate, BAA, encryption, residency) are vision copy; make each true or soften it before launch, and have counsel read the security section.
 7. **Integrations wall** lists platforms that are live, in development or on the roadmap; the footer says so. Trim to what is real at launch.

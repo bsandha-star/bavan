@@ -126,8 +126,15 @@ try {
         check(await page.evaluate(() => document.activeElement && document.activeElement.id === 'f-first'), `${where}: empty submit does not move focus to the first missing field`);
         await form.locator('#f-first').fill('Test');
         await form.locator('#f-last').fill('Visitor 01');
-        await form.locator('#f-email').fill('test@example.com');
+        // A filled but malformed email is called out as invalid, not as "missing"; the other fields are no longer named.
+        await form.locator('#f-email').fill('not-an-email');
         await form.locator('#f-org').fill('Sample Dental Group');
+        await form.locator('button[type="submit"]').click();
+        const badHelp = await page.locator('#formHelp').textContent();
+        check((await form.getAttribute('data-sent')) === 'false', `${where}: demo form accepted a malformed email`);
+        check(/not a valid/i.test(badHelp) && !/first name|last name|practice name/i.test(badHelp), `${where}: malformed email help should say it is not valid and name only that field, said: ${badHelp}`);
+        await form.locator('#f-email').fill('test@example.com');
+        check(/We reply within one business day/.test(await page.locator('#formHelp').textContent()), `${where}: help line did not return to its usual note once every field was fixed`);
         const before = log.all.length;
         await form.locator('button[type="submit"]').click();
         await page.waitForTimeout(1500); // long enough for a delayed fetch/beacon to show up

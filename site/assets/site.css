@@ -12,6 +12,7 @@
   --ink: #141c26; --ink-2: #3a4654; --muted: #5b6876;
   --rule: #dfe3e8; --rule-2: #c9d0d8;
   --brand: #b4532f; --on-brand: #ffffff; --brand-soft: #fbebe4; --brand-ink: #9c4426; --mark: #d97757;
+  --on-mark: #ffffff; --tab-shadow: 0 1px 2px rgb(20 28 38 / .12); --band-grade: #f3b39c; --band-focus: #eef1f4;
   --done: #0b6b65; --done-soft: #e2f3f1;
   --todo: #9c4426; --todo-soft: #fbebe4;
   --wait: #4a5663; --wait-soft: #eef1f4;
@@ -35,6 +36,7 @@
   --ink: #eef1f4; --ink-2: #c7cfd8; --muted: #9aa7b4;
   --rule: #2a343f; --rule-2: #3a4652;
   --brand: #e48a6c; --on-brand: #1a0f0a; --brand-soft: #3a241d; --brand-ink: #f3b39c; --mark: #d97757;
+  --on-mark: #ffffff; --tab-shadow: 0 1px 2px rgb(0 0 0 / .5); --band-grade: #f3b39c; --band-focus: #6fd1c7;
   --done: #6fd1c7; --done-soft: #133a37;
   --todo: #f3b39c; --todo-soft: #3a241d;
   --wait: #c7cfd8; --wait-soft: #232c36;
@@ -49,6 +51,7 @@
   --ink: #eef1f4; --ink-2: #c7cfd8; --muted: #9aa7b4;
   --rule: #2a343f; --rule-2: #3a4652;
   --brand: #e48a6c; --on-brand: #1a0f0a; --brand-soft: #3a241d; --brand-ink: #f3b39c; --mark: #d97757;
+  --on-mark: #ffffff; --tab-shadow: 0 1px 2px rgb(0 0 0 / .5); --band-grade: #f3b39c; --band-focus: #6fd1c7;
   --done: #6fd1c7; --done-soft: #133a37;
   --todo: #f3b39c; --todo-soft: #3a241d;
   --wait: #c7cfd8; --wait-soft: #232c36;
@@ -90,7 +93,7 @@ button, input, select, textarea { font: inherit; }
 .tile svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
 .tile--sm { width: 30px; height: 30px; border-radius: 8px; }
 .tile--sm svg { width: 18px; height: 18px; }
-.tile--solid { background: var(--mark); color: #fff; }
+.tile--solid { background: var(--mark); color: var(--on-mark); }
 .hd-mark { width: 30px; height: 30px; }
 
 /* ---------- Cards, chips, buttons ---------- */
@@ -139,8 +142,7 @@ button, input, select, textarea { font: inherit; }
 .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
 .hero__apps { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
 .hero__apps a { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 3px 12px 3px 3px; border-radius: 10px; border: 1px solid var(--rule); background: var(--card); color: var(--ink-2); font-size: 0.875rem; font-weight: 500; text-decoration: none; transition: transform 120ms var(--ease), border-color 160ms; }
-.hero__apps a:hover { border-color: var(--rule-2); color: var(--ink); }
-.hero__apps a:hover { transform: translateY(-1px); }
+.hero__apps a:hover { border-color: var(--rule-2); color: var(--ink); transform: translateY(-1px); }
 
 /* The queue demo: a Workspace card the visitor works */
 .queue { position: relative; display: grid; gap: 14px; padding: 20px; }
@@ -151,7 +153,7 @@ button, input, select, textarea { font: inherit; }
 .demo-tab b { font-size: 0.875rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .demo-tab span { font-size: 0.8125rem; color: var(--muted); white-space: nowrap; }
 .demo-tab:hover { color: var(--ink); }
-.demo-tab[aria-selected="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 2px rgb(20 28 38 / .12); }
+.demo-tab[aria-selected="true"] { background: var(--card); color: var(--ink); box-shadow: var(--tab-shadow); }
 .queue__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-size: 0.9375rem; font-weight: 600; }
 .queue__sum { color: var(--muted); font-weight: 500; }
 .queue__list { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
@@ -253,7 +255,8 @@ table { border-collapse: collapse; width: 100%; }
 .pulse .card .record__head, .pulse .card .record__foot, .pulse .report th, .pulse .report td { border-color: var(--band-rule); }
 .pulse .card .pill, .pulse .report thead th, .pulse .record__foot { color: var(--band-muted); border-color: var(--band-rule); }
 .pulse .record__foot b { color: var(--band-ink); }
-.pulse .grade { color: #f3b39c; }
+.pulse .grade { color: var(--band-grade); }
+.pulse :focus-visible, .suite__group--owner :focus-visible { outline-color: var(--band-focus); }
 .pulse__lock { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--band-rule); color: var(--band-muted); }
 .pulse__lock b { color: var(--band-ink); }
 
