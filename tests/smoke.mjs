@@ -7,7 +7,7 @@
 // phone (412x915, dark theme): no console errors, no uncaught exceptions, no broken local files,
 // no sideways scrolling on the phone. Requests to other hosts (Google Fonts) are answered with an
 // empty response, so the test never touches the internet.
-// On index.html it also checks the mobile menu, the "Work this queue" demo and that the demo form
+// On index.html it also checks the suite map (8 apps, each tile -> its section), the logo file, the mobile menu, the "Work this queue" demo and that the demo form
 // never claims a send: with no endpoint wired up it says nothing was sent and only hands the request to the
 // visitor's e-mail app (one mailto: to admin@huddle.dental); it never POSTs or fetches anything.
 import { createServer } from 'node:http';
@@ -96,6 +96,18 @@ try {
           await page.locator('#mobileMenu a').first().click();
           check((await page.locator('#mobileMenu').getAttribute('data-open')) === 'false', `${where}: mobile menu stays open after a link is used`);
         }
+
+        // Suite map: one tile per app, each linking to a section on the page that names that app.
+        const suite = await page.evaluate(() => [...document.querySelectorAll('#apps .suite__app')].map((a) => {
+          const id = a.getAttribute('href').slice(1), sec = document.getElementById(id);
+          return { id, name: a.querySelector('b')?.textContent.trim(), ok: !!sec && !!sec.querySelector('.app__name b') && sec.querySelector('.app__name b').textContent.trim() === a.querySelector('b')?.textContent.trim() };
+        }));
+        check(suite.length === 8, `${where}: suite map should list 8 apps, found ${suite.length}`);
+        check(suite.every((s) => s.ok), `${where}: suite tiles without a matching app section: ${suite.filter((s) => !s.ok).map((s) => s.id).join(', ')}`);
+        check(new Set(suite.map((s) => s.id)).size === suite.length, `${where}: suite map links the same section twice`);
+        // The Huddle mark is one file: header and footer load it and it actually renders.
+        const marks = await page.evaluate(() => [...document.querySelectorAll('.lockup img.hd-mark')].map((i) => ({ src: i.getAttribute('src'), ok: i.complete && i.naturalWidth > 0 })));
+        check(marks.length >= 2 && marks.every((m) => m.src === 'assets/huddle-mark.svg' && m.ok), `${where}: header/footer logo missing or not loaded from assets/huddle-mark.svg`);
 
         // "Work this queue" demo works every item and ends in its "Done" state.
         const run = page.locator('#runQueue');

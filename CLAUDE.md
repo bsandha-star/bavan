@@ -5,8 +5,8 @@ Work here follows the `/ship-it` flow without being asked (build → tests → b
 ## What this is
 - The public marketing site for Huddle, published at https://huddle.dental (GitHub Pages from the `gh-pages` branch;
   also reachable at https://bsandha-star.github.io/bavan/). Static HTML/CSS/JS in `site/`, no build step, no framework.
-- Two products on the page: **Workspace** (office managers) and **Pulse** (owners). The copy is product vision, not a
-  description of the current internal apps. Testimonials, contact details, the demo form endpoint and legal pages are
+- The page sells the whole suite (v3 redesign, Dec 2026): eight apps by desk, Workspace, Voice, CallScore, RCM, Finance,
+  HR, Crew and Pulse (owners). The copy is product vision, not a description of the current internal apps. Testimonials, contact details, the demo form endpoint and legal pages are
   placeholders (`PLACEHOLDER` / `TODO (launch)` comments; list in `README.md`).
 - Read `README.md` and `DEPLOY.md` first.
 - **Where it is really live (checked 12 Nov 2026):** https://huddle.dental is served by the Huddle Windows/IIS server
@@ -26,10 +26,13 @@ Work here follows the `/ship-it` flow without being asked (build → tests → b
   Don't delete or move it; edit it only when asked.
 
 ## Layout
-- `site/index.html` the landing page (hero queue demo, products, before/after day, Workspace themes, Pulse, how it
-  works, pricing, stories, integrations, security, FAQ, demo form). `site/privacy.html`, `site/terms.html` stubs.
-- `site/assets/styles.css` all styles (light + dark tokens on `:root`); `site/assets/app.js` nav, mobile menu, the
-  "Work this queue" demo, count-ups, demo form; `site/assets/favicon.svg`.
+- `site/index.html` the landing page (hero queue demo, suite map `#apps`, one section per app in one pattern, Pulse band,
+  before/after day, how it works + integrations, pricing, security, FAQ, demo form). `site/privacy.html`, `site/terms.html`
+  stubs (they still use the old `assets/styles.css`; leave them).
+- `site/assets/site.css` all index styles (light + dark tokens on `:root`, the app-tile family); `site/assets/app.js` nav,
+  mobile menu, the "Work this queue" demo, demo form; `site/assets/huddle-theme.js` the shared day/night switch.
+- Logo: Logo D (Linked H on the orange tile) is ONE file, `site/assets/huddle-mark.svg` (header, footer, demo, favicon);
+  `huddle-icon-180/192.png` and the share image `huddle-og.png` (1200x630) are rendered from it: re-render if it changes.
 - `site/CNAME` custom domain; `site/_headers` security headers (Cloudflare Pages / Netlify); `netlify.toml`,
   `vercel.json` the same for those hosts.
 - `.github/workflows/`: `pages.yml` publishes `site/` to `gh-pages` on push to `main`; `pr-tests.yml` checks every PR;
@@ -80,7 +83,7 @@ Run from the repo root. Open http://127.0.0.1:8080/ . Google Fonts load from the
   `vercel.json` has no Permissions-Policy. GitHub Pages, the live host, ignores all three (no custom headers there).
 - Links and assets must be relative (`assets/app.js`, not `/assets/app.js`): the github.io copy lives under `/bavan/`.
 - Theme follows the OS (`prefers-color-scheme`); `:root[data-theme="dark"|"light"]` overrides it. Check every change in
-  both themes; colours are tokens on `:root` in `styles.css`.
+  both themes; colours are tokens on `:root` in `site.css`.
 - Mobile menu: `#menuBtn` toggles `#mobileMenu[data-open]` and `aria-expanded`; links close it. Check at phone width.
 - Only `index.html` loads `app.js`, and `app.js` assumes `#nav` exists: a new page that loads it without `#nav`
   throws on load (the smoke test would catch it).

@@ -1,6 +1,6 @@
-/* Huddle marketing site, preview (website/next/): behaviour. Forked from ../assets/app.js; same ids and queue data.
-   Changes: no middle-dot strings, the progress bar moves by transform, the mark pulses by transform only,
-   the form marks invalid fields with aria-invalid. No dependencies. */
+/* Huddle marketing site: behaviour (nav, phone menu, the "Work this queue" demo, demo form, sticky CTA).
+   The Huddle mark is one file, assets/huddle-mark.svg: the header, footer, demo button and the hopping ball all use it.
+   No dependencies. */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -76,8 +76,8 @@
       more: 3, moreDone: 3
     },
     oc: {
-      title: 'Open Chair: 6 openings tomorrow', total: 6,
-      hint: 'One press. Open Chair calls the patients who are due, offers each of them two real times, books the one they pick, and texts the ones who didn\'t answer. You get the chairs filled and the one caller who asked for you.',
+      title: 'Open chairs: 6 openings tomorrow', total: 6,
+      hint: 'One press. Voice calls the patients who are due, offers each of them two real times, books the one they pick, and texts the ones who didn\'t answer. You get the chairs filled and the one caller who asked for you.',
       items: [
         { t: 'Thu 9:20, hygiene, Dr. Lopez', s: 'Open since a cancellation', d: 'Called Maria R., due 4 months. "Thursday at nine twenty works." Booked, reminder sent.', r: 'done' },
         { t: 'Thu 10:20, hygiene', s: 'Open', d: 'Called 4 due patients. Two voicemails texted with "reply 1 or 2". Priya L. replied 1. Booked.', r: 'done' },
@@ -108,7 +108,7 @@
   function ensureBall() {
     if (ball) return ball;
     ball = document.createElement('div'); ball.className = 'ball'; ball.hidden = true;
-    ball.innerHTML = '<svg class="hd-mark" viewBox="0 0 32 32" aria-hidden="true"><rect class="hd-tile" width="32" height="32" rx="8" fill="var(--mark-bg)"/><g class="hd-h" fill="var(--mark-glyph)" transform="translate(5.6 5.6) scale(.65)"><circle cx="9" cy="5.6" r="3.4"/><circle cx="23" cy="5.6" r="3.4"/><rect x="5.8" y="10.4" width="6.4" height="19.6" rx="3.2"/><rect x="19.8" y="10.4" width="6.4" height="19.6" rx="3.2"/><rect x="10" y="17" width="12" height="4.4" rx="2.2"/></g></svg>';
+    ball.innerHTML = '<img class="hd-mark" src="assets/huddle-mark.svg" width="30" height="30" alt="">';
     demoEl.appendChild(ball); return ball;
   }
   function centerOf(el) {

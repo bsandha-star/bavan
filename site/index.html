@@ -3,13 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Huddle: AI that runs the dental office, so your people can run the practice</title>
+<title>Huddle: every desk in the dental practice, worked by one AI</title>
 <script>try{var t=localStorage.getItem("huddle-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
-<meta name="description" content="Huddle is the AI operating layer for dental groups. Workspace clears the office manager's queues: insurance AR, patient balances, pre-auths, Open Chair recall calls, call coaching and a self-training Dental Wiki. Pulse runs the owner's books, schedules, HR, payroll and marketing report card end to end. Press the button. The chore is done.">
-<meta property="og:title" content="Huddle: AI that runs the dental office">
-<meta property="og:description" content="Workspace for office managers. Pulse for owners. Press the button, the chore is done.">
+<meta name="description" content="Huddle is eight apps on one login for dental groups: Workspace for office managers, Voice for recall calls, CallScore for phone coaching, RCM for insurance posting, Finance for the books, HR and Crew for the team, and Pulse for owners. The AI does the chores overnight; people check what it isn't sure about.">
+<meta property="og:title" content="Huddle: every desk in the dental practice, worked by one AI">
+<meta property="og:description" content="Eight apps, one login, one set of numbers: front desk, phones, insurance, books, HR, schedules and the owner's view.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="oklch(99.5% 0.002 250)">
+<meta property="og:url" content="https://huddle.dental/">
+<meta property="og:image" content="https://huddle.dental/assets/huddle-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f7f9">
 <link rel="icon" href="assets/huddle-mark.svg" type="image/svg+xml">
 <link rel="icon" href="assets/huddle-icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="assets/huddle-icon-180.png">
@@ -19,25 +24,36 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&amp;display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&amp;display=swap">
-<link rel="stylesheet" href="assets/site.css?v=20261115">
+<link rel="stylesheet" href="assets/site.css?v=20261201">
 <script>document.documentElement.classList.add('js')</script>
 <script src="assets/huddle-theme.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#top">Skip to content</a>
 
+<!-- App icons: one line style, the rounded stroke of the Linked H. Every app tile uses one of these. -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-workspace" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></symbol>
+  <symbol id="i-voice" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></symbol>
+  <symbol id="i-callscore" viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 6-8"/><path d="M15 7h4v4"/></symbol>
+  <symbol id="i-rcm" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M9 12h6M9 16h4M14 3v4h4"/></symbol>
+  <symbol id="i-finance" viewBox="0 0 24 24"><path d="M4 20h16M6 16v-5M10 16V6M14 16v-3M18 16V9"/></symbol>
+  <symbol id="i-hr" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></symbol>
+  <symbol id="i-crew" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M8 14h3M13 14h3"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></symbol>
+</svg>
+
 <header class="nav" id="nav">
   <div class="container nav__bar">
     <div class="nav__brand">
       <a class="lockup" href="#top" aria-label="Huddle home">
-        <svg class="hd-mark" viewBox="0 0 32 32" aria-hidden="true"><rect class="hd-tile" width="32" height="32" rx="8" fill="var(--mark-bg)"/><g class="hd-h" fill="var(--mark-glyph)" transform="translate(5.6 5.6) scale(.65)"><circle cx="9" cy="5.6" r="3.4"/><circle cx="23" cy="5.6" r="3.4"/><rect x="5.8" y="10.4" width="6.4" height="19.6" rx="3.2"/><rect x="19.8" y="10.4" width="6.4" height="19.6" rx="3.2"/><rect x="10" y="17" width="12" height="4.4" rx="2.2"/></g></svg>
+        <img class="hd-mark" src="assets/huddle-mark.svg" width="30" height="30" alt="">
         <b>Huddle</b>
       </a>
       <span data-theme-toggle></span>
     </div>
     <nav class="nav__links" aria-label="Primary">
-      <a href="#workspace">Workspace</a>
-      <a href="#pulse">Pulse</a>
+      <a href="#apps">Apps</a>
       <a href="#how">How it works</a>
       <a href="#pricing">Pricing</a>
       <a href="#security">Security</a>
@@ -45,7 +61,7 @@
     </nav>
     <div class="nav__end">
       <a class="nav__signin" href="https://app.huddle.dental" rel="noopener">Sign in</a>
-      <a class="btn btn--card nav__demo" href="#contact">Book a demo</a>
+      <a class="btn btn--brand nav__demo" href="#contact">Book a demo</a>
       <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -53,8 +69,17 @@
   </div>
   <div class="mobile-menu" id="mobileMenu" data-open="false">
     <div class="container">
-      <a href="#workspace">Workspace, for office managers</a>
-      <a href="#pulse">Pulse, for owners</a>
+      <p class="mobile-menu__head">The apps</p>
+      <div class="mobile-menu__apps">
+        <a href="#workspace"><span class="tile tile--sm"><svg><use href="#i-workspace"/></svg></span>Workspace</a>
+        <a href="#voice"><span class="tile tile--sm"><svg><use href="#i-voice"/></svg></span>Voice</a>
+        <a href="#callscore"><span class="tile tile--sm"><svg><use href="#i-callscore"/></svg></span>CallScore</a>
+        <a href="#rcm"><span class="tile tile--sm"><svg><use href="#i-rcm"/></svg></span>RCM</a>
+        <a href="#finance"><span class="tile tile--sm"><svg><use href="#i-finance"/></svg></span>Finance</a>
+        <a href="#hr"><span class="tile tile--sm"><svg><use href="#i-hr"/></svg></span>HR</a>
+        <a href="#crew"><span class="tile tile--sm"><svg><use href="#i-crew"/></svg></span>Crew</a>
+        <a href="#pulse"><span class="tile tile--sm"><svg><use href="#i-pulse"/></svg></span>Pulse</a>
+      </div>
       <a href="#how">How it works</a>
       <a href="#pricing">Pricing</a>
       <a href="#integrations">Integrations</a>
@@ -70,22 +95,40 @@
 <section class="hero" aria-labelledby="hero-head">
   <div class="container hero__grid">
     <div class="hero__copy">
-      <h1 id="hero-head">Press the button. The chore is done.</h1>
-      <p class="lead">Huddle works the queues your dental team used to work by hand.</p>
+      <h1 id="hero-head">Every desk in the practice, worked by one AI.</h1>
+      <p class="lead">Eight apps on one login: the front desk’s queues and phones, insurance and books, schedules and HR, and one screen for the owner. The AI does the chores overnight. People check what it isn’t sure about.</p>
       <div class="hero__actions">
-        <a class="btn btn--ink" href="#contact">Book a 20-minute demo</a>
-        <a class="textlink" href="#demo">Try the queue</a>
+        <a class="btn btn--brand" href="#contact">Book a 20-minute demo</a>
+        <a class="textlink" href="#apps">See the eight apps</a>
       </div>
+      <ul class="hero__apps" aria-label="The Huddle apps">
+        <li><a href="#workspace" title="Workspace"><span class="tile tile--sm"><svg><use href="#i-workspace"/></svg></span><span class="visually-hidden">Workspace</span></a></li>
+        <li><a href="#voice" title="Voice"><span class="tile tile--sm"><svg><use href="#i-voice"/></svg></span><span class="visually-hidden">Voice</span></a></li>
+        <li><a href="#callscore" title="CallScore"><span class="tile tile--sm"><svg><use href="#i-callscore"/></svg></span><span class="visually-hidden">CallScore</span></a></li>
+        <li><a href="#rcm" title="RCM"><span class="tile tile--sm"><svg><use href="#i-rcm"/></svg></span><span class="visually-hidden">RCM</span></a></li>
+        <li><a href="#finance" title="Finance"><span class="tile tile--sm"><svg><use href="#i-finance"/></svg></span><span class="visually-hidden">Finance</span></a></li>
+        <li><a href="#hr" title="HR"><span class="tile tile--sm"><svg><use href="#i-hr"/></svg></span><span class="visually-hidden">HR</span></a></li>
+        <li><a href="#crew" title="Crew"><span class="tile tile--sm"><svg><use href="#i-crew"/></svg></span><span class="visually-hidden">Crew</span></a></li>
+        <li><a href="#pulse" title="Pulse"><span class="tile tile--sm tile--solid"><svg><use href="#i-pulse"/></svg></span><span class="visually-hidden">Pulse</span></a></li>
+      </ul>
     </div>
 
-    <div class="queue-stack">
-    <div class="queue stock" id="demo" role="region" aria-label="Interactive queue demo, with sample data">
-      <div class="queue__tabs" role="tablist" aria-label="Choose a queue">
-        <button class="demo-tab" type="button" role="tab" id="tab-ar" aria-controls="demoList" aria-selected="true" data-q="ar"><b>Insurance AR</b><span>23 claims, $41,280</span></button>
-        <button class="demo-tab" type="button" role="tab" id="tab-bal" aria-controls="demoList" aria-selected="false" tabindex="-1" data-q="bal"><b>Patient balances</b><span>18 accounts, $12,940</span></button>
-        <button class="demo-tab" type="button" role="tab" id="tab-pa" aria-controls="demoList" aria-selected="false" tabindex="-1" data-q="pa"><b>Pre-auths</b><span>9 requests, $18,600</span></button>
-        <button class="demo-tab" type="button" role="tab" id="tab-oc" aria-controls="demoList" aria-selected="false" tabindex="-1" data-q="oc"><b>Open Chair</b><span>6 openings tomorrow</span></button>
+    <div class="queue card" id="demo" role="region" aria-label="Interactive queue demo, with sample data">
+      <div class="queue__top">
+        <span class="queue__app"><span class="tile tile--sm"><svg><use href="#i-workspace"/></svg></span>Workspace</span>
+        <span class="pill">Sample data</span>
       </div>
+      <div class="queue__tabs" role="tablist" aria-label="Choose a queue">
+        <button class="demo-tab" type="button" role="tab" id="tab-ar" aria-controls="demoList" aria-selected="true" data-q="ar"><b>Insurance AR</b><span>23 claims</span></button>
+        <button class="demo-tab" type="button" role="tab" id="tab-bal" aria-controls="demoList" aria-selected="false" tabindex="-1" data-q="bal"><b>Balances</b><span>18 accounts</span></button>
+        <button class="demo-tab" type="button" role="tab" id="tab-pa" aria-controls="demoList" aria-selected="false" tabindex="-1" data-q="pa"><b>Pre-auths</b><span>9 requests</span></button>
+        <button class="demo-tab" type="button" role="tab" id="tab-oc" aria-controls="demoList" aria-selected="false" tabindex="-1" data-q="oc"><b>Open chairs</b><span>6 tomorrow</span></button>
+      </div>
+      <div class="queue__foot">
+        <button class="btn btn--ink" id="runQueue" type="button"><span class="run-tile" aria-hidden="true"><img class="hd-mark" src="assets/huddle-mark.svg" width="22" height="22" alt=""></span><span id="runLabel">Work this queue</span></button>
+        <p class="queue__hint" id="runHint">One press. Huddle checks the payer portals, pulls the EOBs, fixes the codes and resubmits. You get the few that need a human.</p>
+      </div>
+      <div class="queue__progress" aria-hidden="true"><i id="runBar"></i></div>
       <div class="queue__head">
         <span id="demoTitle">Insurance AR: 23 open claims</span>
         <span class="queue__sum" id="demoSum" role="status"><span class="fig">0</span> resolved, <span class="fig">0</span> need you</span>
@@ -101,114 +144,253 @@
         <li><span class="ck"></span><span><b>Medicaid, D2930, $180</b><small class="st">Denied: missing prior auth</small></span><span class="chip wait">Open</span></li>
         <li class="more"><span class="ck"></span><span><b>15 more</b><small class="st">Waiting</small></span><span class="chip wait">Open</span></li>
       </ul>
-      <div class="queue__foot">
-        <button class="btn btn--card" id="runQueue" type="button"><span class="run-tile" aria-hidden="true"><svg class="hd-mark" viewBox="0 0 32 32" aria-hidden="true"><rect class="hd-tile" width="32" height="32" rx="8" fill="var(--mark-bg)"/><g class="hd-h" fill="var(--mark-glyph)" transform="translate(5.6 5.6) scale(.65)"><circle cx="9" cy="5.6" r="3.4"/><circle cx="23" cy="5.6" r="3.4"/><rect x="5.8" y="10.4" width="6.4" height="19.6" rx="3.2"/><rect x="19.8" y="10.4" width="6.4" height="19.6" rx="3.2"/><rect x="10" y="17" width="12" height="4.4" rx="2.2"/></g></svg></span><span id="runLabel">Work this queue</span></button>
-        <p class="queue__hint" id="runHint">One press. Huddle checks the payer portals, pulls the EOBs, fixes the codes and resubmits. You get the few that need a human.</p>
-      </div>
-      <div class="queue__progress" aria-hidden="true"><i id="runBar"></i></div>
     </div>
+  </div>
+</section>
+
+<section class="section suite" id="apps" aria-labelledby="apps-head">
+  <div class="container">
+    <div class="split-head">
+      <h2 id="apps-head">Eight apps. One login. One set of numbers.</h2>
+      <p class="lead">Each app takes one desk’s chores off a person’s plate. They share the same practices, people and numbers, so what the front desk books, the books see, and the owner sees all of it.</p>
+    </div>
+    <div class="suite__map">
+      <div class="suite__group">
+        <h3>Front office</h3>
+        <a class="suite__app" href="#workspace"><span class="tile"><svg><use href="#i-workspace"/></svg></span><span><b>Workspace</b>The office manager’s queues, audits, wiki and morning brief</span></a>
+        <a class="suite__app" href="#voice"><span class="tile"><svg><use href="#i-voice"/></svg></span><span><b>Voice</b>Recall calls and texts that fill open chairs</span></a>
+        <a class="suite__app" href="#callscore"><span class="tile"><svg><use href="#i-callscore"/></svg></span><span><b>CallScore</b>Every call scored, one coaching focus a month</span></a>
+      </div>
+      <div class="suite__group">
+        <h3>Insurance and money</h3>
+        <a class="suite__app" href="#rcm"><span class="tile"><svg><use href="#i-rcm"/></svg></span><span><b>RCM</b>Insurance payments posted into your PMS</span></a>
+        <a class="suite__app" href="#finance"><span class="tile"><svg><use href="#i-finance"/></svg></span><span><b>Finance</b>Books categorised nightly, closed by the fifth</span></a>
+      </div>
+      <div class="suite__group">
+        <h3>People</h3>
+        <a class="suite__app" href="#hr"><span class="tile"><svg><use href="#i-hr"/></svg></span><span><b>HR</b>One file per person, payroll checked before it runs</span></a>
+        <a class="suite__app" href="#crew"><span class="tile"><svg><use href="#i-crew"/></svg></span><span><b>Crew</b>Rosters, shifts, swaps and clock-ins</span></a>
+      </div>
+      <div class="suite__group suite__group--owner">
+        <h3>Owners</h3>
+        <a class="suite__app" href="#pulse"><span class="tile tile--solid"><svg><use href="#i-pulse"/></svg></span><span><b>Pulse</b>The whole group on one screen, read from every app</span></a>
+        <p class="suite__note">Owners only. Start with one app, add the rest when you’re ready; they connect on their own.</p>
+      </div>
     </div>
   </div>
 </section>
 
 <div id="products">
 
-<section class="section ws" id="workspace" aria-labelledby="ws-head">
-  <div class="container">
-    <div class="split-head">
-      <h2 id="ws-head">Workspace runs the office.</h2>
-      <p class="lead">For office managers and front desks. Seven chores that used to be your job, each now a queue, a caller, a coach or a brain, connected to the systems behind the desk and learning your practice.</p>
+<section class="section app" id="workspace" aria-labelledby="workspace-head">
+  <div class="container app__grid">
+    <div class="app__copy">
+      <p class="app__name"><span class="tile"><svg><use href="#i-workspace"/></svg></span><b>Workspace</b><span>For office managers and front desks</span></p>
+      <h2 id="workspace-head">The queues work themselves overnight.</h2>
+      <p class="lead">Insurance AR, patient balances and pre-auths, read from your practice management system and worked while the office is closed. Your office manager opens a short list of the few that need a person, each with the fix drafted.</p>
+      <ul class="points">
+        <li><b>Queues that work themselves.</b> Huddle checks the payer portal, pulls the EOB, fixes the attachment or code and resubmits. Every action is written back to the PMS under a name.</li>
+        <li><b>Blind Spots.</b> Every walkout gets a second look overnight: missing notes, codes, consent and next appointments, with the fix in plain words.</li>
+        <li><b>Dental Wiki and the morning brief.</b> Your standards as answers anyone can ask, and a two-minute brief at 7:30: what was resolved, what needs you, today’s gaps.</li>
+      </ul>
     </div>
-    <ol class="index">
-      <li>
-        <h3>Queues that work themselves</h3>
-        <p>Insurance AR, patient balances and pre-auths, read from your practice management system and worked overnight. Huddle checks the payer portal, pulls the EOB, fixes the attachment or code and resubmits; pre-auths go out with x-rays and narrative the first time; patients get a statement, a plan, financing or a two-tap pay link. Every action is written back to your PMS and the ledger under a name.</p>
-        <p class="rec"><b>Delta Dental, D2740</b><span>Denied for a missing attachment. X-ray and narrative attached, resubmitted 2:14 AM.</span><span class="chip done">Resolved</span></p>
-      </li>
-      <li>
-        <h3>Recall calls <small>Open Chair</small></h3>
-        <p>Each evening a warm voice AI calls the patients due for tomorrow’s gaps, by name, inside your hours and attempt limits, offers two real openings and books one. Voicemail gets a “reply 1 or 2” text. Pain goes to a short visit, red flags and money to your manager, and “stop calling” is honored at once. Workspace only reads from the calling platform.</p>
-        <p class="rec"><b>Maria R., 6:12 PM, 2m 10s</b><span>“Thursday at two works.” Booked with Dr. Lopez, reminder sent.</span><span class="chip done">Booked</span></p>
-      </li>
-      <li>
-        <h3>Daily audits <small>Blind Spots</small></h3>
-        <p>Every walkout and visit gets a second look overnight. Chart Check reads notes, codes, consent and missed services; Desk Check reads balances, insurance, next appointment and documents. You get yesterday’s blind spots in plain words with the fix, and a repeated miss becomes a Dental Wiki lesson, so your score trends up.</p>
-        <p class="rec"><b>Patient 54063, Dr. Lopez</b><span>Perio charting missing; the claim will deny without it. Chart note drafted to sign.</span><span class="chip wait">Fix drafted</span></p>
-      </li>
-      <li>
-        <h3>Phone coaching <small>Call Check</small></h3>
-        <p>Every call scored on fourteen yes/no behaviours by AI, spot-checked by people: answer rate, after-hours, new callers booked, missed callers recovered. Missed new-patient calls get two openings by text in under five minutes. Each office gets one focus a month, coaching lines with the recording, and a leaderboard to win.</p>
-        <p class="rec"><b>Oct 14, 2:12 PM, new patient</b><span>Coaching: “Give two times instead of asking when works.”</span><span class="chip wait">Coached</span></p>
-      </li>
-      <li>
-        <h3>Team training <small>Dental Wiki</small></h3>
-        <p>Your practice’s own Wikipedia: hundreds of answers on day one from your standards and manuals, asked in plain English and answered in your practice’s voice with the source. Anyone suggests, approvers publish, every version is kept, and Blind Spots lessons feed in. New hires ramp in days.</p>
-        <p class="rec"><b>“How do we quote bonding insurance won’t cover?”</b><span>Like a 4- or 5-surface filling: confirm the surfaces with Dr. Lopez, quote our fee, sign before treatment.</span><span class="chip wait">Your answer</span></p>
-      </li>
-      <li>
-        <h3>Patient financing <small>Leaderboard</small></h3>
-        <p>Every Sunbit and CareCredit approval, funded plan and declined offer, by office and by month: funded dollars, offer and approval rate, average plan size, and the trend with its reason. It feeds Pulse as collected revenue.</p>
-        <p class="rec"><b>Riverside</b><span>Offered financing on 31% of plans over $1,000; group average 68%.</span><span class="chip wait">Nudge sent</span></p>
-      </li>
-      <li>
-        <h3>The daily huddle</h3>
-        <p>At 7:30 Huddle writes the morning brief: what was resolved overnight, what needs a person, today’s gaps and who was offered them, yesterday’s blind spots, one coaching line and the month’s scoreboard. Two minutes to read, one tap to any item. Owners get the group version in Pulse.</p>
-        <p class="rec"><b>Good morning, Priya.</b><span>Overnight Huddle worked 23 claims and resolved 19; 4 need you, about 7 minutes.</span><span class="chip wait">Today</span></p>
-      </li>
-    </ol>
+    <figure class="record card" aria-label="Sample Workspace morning brief">
+      <figcaption class="record__head"><span class="tile tile--sm"><svg><use href="#i-workspace"/></svg></span><b>Morning brief, Lakeside Dental</b><span class="pill">Sample</span></figcaption>
+      <p class="record__greet">Good morning, Priya. Two minutes to read.</p>
+      <dl class="rows">
+        <div><dt>Claims worked overnight</dt><dd><span class="fig">19 of 23</span><span class="chip done">Resolved</span></dd></div>
+        <div><dt>Need you</dt><dd><span class="fig">4, about 7 min</span><span class="chip todo">Today</span></dd></div>
+        <div><dt>Gaps tomorrow</dt><dd><span class="fig">2</span><span class="chip done">Both offered</span></dd></div>
+        <div><dt>Blind spot: perio charting missing, Dr. Lopez</dt><dd><span class="chip todo">Fix drafted</span></dd></div>
+      </dl>
+    </figure>
   </div>
 </section>
 
-<section class="section board" id="pulse" aria-labelledby="pulse-head">
+<section class="section app app--alt" id="voice" aria-labelledby="voice-head">
+  <div class="container app__grid">
+    <div class="app__copy">
+      <p class="app__name"><span class="tile"><svg><use href="#i-voice"/></svg></span><b>Voice</b><span>For front desks and owners</span></p>
+      <h2 id="voice-head">Every empty chair gets a call.</h2>
+      <p class="lead">Each evening a warm voice AI calls the patients due for tomorrow’s openings, by name and inside your hours, offers two real times and books one. Missed callers get a text back in minutes.</p>
+      <ul class="points">
+        <li><b>Recall calls.</b> Patients due for hygiene are called within the hours and attempt limits you set. Voicemails get a “reply 1 or 2” text.</li>
+        <li><b>Calls returned.</b> A missed new-patient call gets two openings by text in under five minutes, and the reply books itself.</li>
+        <li><b>Honest and careful.</b> It says it is the office’s automated assistant, never discusses clinical findings or balances, and “stop calling” is honoured at once.</li>
+      </ul>
+    </div>
+    <figure class="record card" aria-label="Sample Voice call log">
+      <figcaption class="record__head"><span class="tile tile--sm"><svg><use href="#i-voice"/></svg></span><b>Last night’s calls</b><span class="pill">Sample</span></figcaption>
+      <ol class="log">
+        <li><time class="fig">6:12 PM</time><span><b>Maria R., due 4 months, 2m 10s</b>“Thursday at nine twenty works.” Booked with Dr. Lopez.</span><span class="chip done">Booked</span></li>
+        <li><time class="fig">6:31 PM</time><span><b>Voicemail, text sent</b>Replied “1”. Thursday 10:20 booked.</span><span class="chip done">Booked</span></li>
+        <li><time class="fig">6:48 PM</time><span><b>Dana K., asked about a balance</b>Nothing discussed; callback set for the manager at 9 AM.</span><span class="chip todo">Needs you</span></li>
+        <li><time class="fig">7:05 PM</time><span><b>Missed call, new patient</b>Two openings texted at 7:06. Booked Friday 8:00.</span><span class="chip done">Booked</span></li>
+      </ol>
+      <p class="record__foot"><span>6 openings tomorrow</span><b class="fig">5 filled</b></p>
+    </figure>
+  </div>
+</section>
+
+<section class="section app" id="callscore" aria-labelledby="callscore-head">
+  <div class="container app__grid">
+    <div class="app__copy">
+      <p class="app__name"><span class="tile"><svg><use href="#i-callscore"/></svg></span><b>CallScore</b><span>For office and regional managers</span></p>
+      <h2 id="callscore-head">Every call scored. One thing to fix this month.</h2>
+      <p class="lead">Answered calls are scored on fourteen yes-or-no behaviours, from the greeting to booking before hanging up, with people spot-checking the AI. Each office gets one focus a month and the words to say.</p>
+      <ul class="points">
+        <li><b>Fourteen behaviours.</b> Greeting and name, offering two times, asking for insurance, booking on the call, and the rest, scored the same way in every office.</li>
+        <li><b>A monthly focus.</b> One behaviour per office, picked from its own calls, with coaching lines and the recording to learn from.</li>
+        <li><b>The leaderboard.</b> Answer rate, after-hours calls, new callers booked and missed callers recovered, office against office.</li>
+      </ul>
+    </div>
+    <figure class="record card" aria-label="Sample CallScore monthly scores">
+      <figcaption class="record__head"><span class="tile tile--sm"><svg><use href="#i-callscore"/></svg></span><b>November, behaviours done</b><span class="pill">Sample</span></figcaption>
+      <ul class="bars">
+        <li><span>Lakeside</span><span class="bar"><i style="--w:80%"></i></span><b class="fig">11.2</b></li>
+        <li><span>Hillcrest</span><span class="bar"><i style="--w:74%"></i></span><b class="fig">10.4</b></li>
+        <li><span>Riverside</span><span class="bar"><i style="--w:63%"></i></span><b class="fig">8.8</b></li>
+      </ul>
+      <p class="record__note"><b>Lakeside’s focus for December</b>“Give two times instead of asking when works.” Heard on 9 of 50 calls; aim for 40.</p>
+    </figure>
+  </div>
+</section>
+
+<section class="section app app--alt" id="rcm" aria-labelledby="rcm-head">
+  <div class="container app__grid">
+    <div class="app__copy">
+      <p class="app__name"><span class="tile"><svg><use href="#i-rcm"/></svg></span><b>RCM</b><span>For billing and central teams</span></p>
+      <h2 id="rcm-head">Every insurance payment posted. Every short pay caught.</h2>
+      <p class="lead">Remittances and EOBs are read as they arrive and posted to the right procedure in your practice management system, with contractual write-offs applied and underpayments flagged.</p>
+      <ul class="points">
+        <li><b>Posting.</b> Electronic and paper EOBs are matched to the claim and each procedure line, and the payment and adjustment are posted.</li>
+        <li><b>Short pays caught.</b> Paid below your contracted fee? It goes to the Workspace AR queue with the appeal drafted.</li>
+        <li><b>Deposits tied out.</b> Each insurance deposit is matched to its bank line, so Finance closes the month without a hunt.</li>
+      </ul>
+    </div>
+    <figure class="record card" aria-label="Sample RCM remittances">
+      <figcaption class="record__head"><span class="tile tile--sm"><svg><use href="#i-rcm"/></svg></span><b>Today’s remittances</b><span class="pill">Sample</span></figcaption>
+      <dl class="rows">
+        <div><dt>Delta Dental, electronic, 14 claims</dt><dd><span class="fig">$6,412</span><span class="chip done">Posted</span></dd></div>
+        <div><dt>MetLife, paper EOB, 3 claims</dt><dd><span class="fig">$1,180</span><span class="chip done">Posted</span></dd></div>
+        <div><dt>Horizon, D4341 paid $212 under contract</dt><dd><span class="chip todo">Appeal drafted</span></dd></div>
+        <div><dt>Bank deposit, Dec 1</dt><dd><span class="fig">$7,592</span><span class="chip done">Tied out</span></dd></div>
+      </dl>
+    </figure>
+  </div>
+</section>
+
+<section class="section app" id="finance" aria-labelledby="finance-head">
+  <div class="container app__grid">
+    <div class="app__copy">
+      <p class="app__name"><span class="tile"><svg><use href="#i-finance"/></svg></span><b>Finance</b><span>For owners and bookkeepers</span></p>
+      <h2 id="finance-head">Books closed by the fifth, with EBITDA by practice.</h2>
+      <p class="lead">Bank and card lines come in every night and are categorised by AI from your own history, each with a reason. Bookkeepers answer the few questions, and the month closes on time.</p>
+      <ul class="points">
+        <li><b>Categorised nightly.</b> Each line is booked to your chart of accounts with a confidence and a one-line reason. Transfers, owner draws and anything unclear become questions.</li>
+        <li><b>Month-end close.</b> Deposits matched to the day sheet, vendors reconciled, and a close summary with EBITDA by practice by the fifth.</li>
+        <li><b>Bills and 1099s.</b> Bills paid on schedule, vendors tracked through the year, 1099s ready in January.</li>
+      </ul>
+    </div>
+    <figure class="record card" aria-label="Sample Finance categorised lines">
+      <figcaption class="record__head"><span class="tile tile--sm"><svg><use href="#i-finance"/></svg></span><b>Last night’s bank lines</b><span class="pill">Sample</span></figcaption>
+      <dl class="rows">
+        <div><dt>Henry Schein <small>41 earlier lines to Dental supplies</small></dt><dd><span class="fig">$1,284.10</span><span class="chip done">Booked</span></dd></div>
+        <div><dt>Lab case, Glidewell <small>Lab fees, every month this year</small></dt><dd><span class="fig">$612.00</span><span class="chip done">Booked</span></dd></div>
+        <div><dt>Coffee shop <small>Meals, two earlier lines</small></dt><dd><span class="fig">$38.40</span><span class="chip wait">Suggested</span></dd></div>
+        <div><dt>Transfer to savings <small>Which account is this?</small></dt><dd><span class="fig">$10,000</span><span class="chip todo">Question</span></dd></div>
+      </dl>
+      <p class="record__foot"><span>October</span><b>Closed Nov 3, ties out</b></p>
+    </figure>
+  </div>
+</section>
+
+<section class="section app app--alt" id="hr" aria-labelledby="hr-head">
+  <div class="container app__grid">
+    <div class="app__copy">
+      <p class="app__name"><span class="tile"><svg><use href="#i-hr"/></svg></span><b>HR</b><span>For owners, HR and every employee</span></p>
+      <h2 id="hr-head">One file per person. Payroll checked before it runs.</h2>
+      <p class="lead">Every person’s documents, time off, write-ups and pay history in one place, and the hours your payroll provider is about to pay checked against the hours clocked.</p>
+      <ul class="points">
+        <li><b>The staff file.</b> Offer letters, licences, write-ups and signed policies per person. Each employee sees their own pay history on their phone.</li>
+        <li><b>Time off.</b> Requests arrive in one inbox with short-notice and long ones flagged, then approved or declined with a note.</li>
+        <li><b>Payroll audit.</b> Before payroll runs, paid hours are compared with clocked hours for every hourly person, and each difference comes with the dollars.</li>
+      </ul>
+    </div>
+    <figure class="record card" aria-label="Sample HR payroll audit">
+      <figcaption class="record__head"><span class="tile tile--sm"><svg><use href="#i-hr"/></svg></span><b>Payroll audit, Nov 16 to Nov 29</b><span class="pill">Sample</span></figcaption>
+      <dl class="rows">
+        <div><dt>Hourly staff</dt><dd><span class="fig">35 of 38</span><span class="chip done">Reconcile</span></dd></div>
+        <div><dt>Jamie P. <small>Clocked 72.5 h, paid 64.0 h</small></dt><dd><span class="fig">+8.5 h</span><span class="chip todo">Owed</span></dd></div>
+        <div><dt>Sam K. <small>Overtime paid 3.0 h, due 3.5 h</small></dt><dd><span class="fig">+0.5 h</span><span class="chip todo">Fix</span></dd></div>
+        <div><dt>Time-off requests waiting</dt><dd><span class="fig">2</span><span class="chip wait">1 short notice</span></dd></div>
+      </dl>
+    </figure>
+  </div>
+</section>
+
+<section class="section app" id="crew" aria-labelledby="crew-head">
+  <div class="container app__grid">
+    <div class="app__copy">
+      <p class="app__name"><span class="tile"><svg><use href="#i-crew"/></svg></span><b>Crew</b><span>For office managers and every employee</span></p>
+      <h2 id="crew-head">Every shift filled. Every punch matched.</h2>
+      <p class="lead">Each office’s week built to the doctor’s day and the hygiene columns, open shifts offered to the right people, and every clock-in checked against the roster.</p>
+      <ul class="points">
+        <li><b>Rosters.</b> The week is built with the office manager and published to everyone’s phone.</li>
+        <li><b>Swaps and open shifts.</b> Staff swap and pick up shifts in the app; the manager approves in one tap.</li>
+        <li><b>Attendance.</b> Punches are checked against the roster every day: lates, call-outs and missed clock-ins are fixed before payroll.</li>
+      </ul>
+    </div>
+    <figure class="record card" aria-label="Sample Crew week">
+      <figcaption class="record__head"><span class="tile tile--sm"><svg><use href="#i-crew"/></svg></span><b>Lakeside, week of Dec 7</b><span class="pill">Sample</span></figcaption>
+      <div class="scroll">
+        <table class="week">
+          <thead><tr><th scope="col">Role</th><th scope="col">Mon</th><th scope="col">Tue</th><th scope="col">Wed</th><th scope="col">Thu</th><th scope="col">Fri</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Front desk</th><td>2/2</td><td>2/2</td><td>2/2</td><td>2/2</td><td>2/2</td></tr>
+            <tr><th scope="row">Assistants</th><td>3/3</td><td>3/3</td><td>3/3</td><td class="was">3/3</td><td>2/2</td></tr>
+            <tr><th scope="row">Hygiene</th><td>2/2</td><td>2/2</td><td>1/1</td><td>2/2</td><td>2/2</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <dl class="rows">
+        <div><dt>Thu open assistant shift <small>Offered to 3, taken by Sam K.</small></dt><dd><span class="chip done">Filled</span></dd></div>
+        <div><dt>Missed clock-out, Tue <small>Fixed from the roster, approved</small></dt><dd><span class="chip done">Fixed</span></dd></div>
+      </dl>
+    </figure>
+  </div>
+</section>
+
+<section class="section pulse" id="pulse" aria-labelledby="pulse-head">
   <div class="container">
-    <div class="split-head">
-      <h2 id="pulse-head">Pulse runs the business.</h2>
-      <p class="lead">For owners and partners. Accounting, scheduling, HR, payroll and marketing done for you by AI and our operations team, as a complete third-party service with one screen on top. Not another dashboard to run.</p>
+    <div class="pulse__grid">
+      <div class="app__copy">
+        <p class="app__name"><span class="tile tile--solid"><svg><use href="#i-pulse"/></svg></span><b>Pulse</b><span>For owners and partners only</span></p>
+        <h2 id="pulse-head">The whole group on one screen.</h2>
+        <p class="lead">Pulse reads every other app. On the first Monday of the month an owner opens it to last month closed, payroll checked, chairs filled, calls coached and a report card for every office. Nothing to export, sign or chase.</p>
+        <ul class="feeds" aria-label="What Pulse reads">
+          <li><span class="tile tile--sm"><svg><use href="#i-finance"/></svg></span><span><b>Finance and RCM</b>EBITDA and collections by practice</span></li>
+          <li><span class="tile tile--sm"><svg><use href="#i-hr"/></svg></span><span><b>HR and Crew</b>Labour as a share of collections</span></li>
+          <li><span class="tile tile--sm"><svg><use href="#i-voice"/></svg></span><span><b>Voice and CallScore</b>Chairs filled and callers booked</span></li>
+          <li><span class="tile tile--sm"><svg><use href="#i-workspace"/></svg></span><span><b>Workspace and Curb Appeal</b>AR, rankings, ads and reviews</span></li>
+        </ul>
+      </div>
+      <figure class="record card pulse__card" aria-label="Sample Pulse report card">
+        <figcaption class="record__head"><span class="tile tile--sm tile--solid"><svg><use href="#i-pulse"/></svg></span><b>November report card</b><span class="pill">Sample group</span></figcaption>
+        <div class="scroll">
+          <table class="report">
+            <thead><tr><th scope="col">Office</th><th scope="col">EBITDA</th><th scope="col">Labour</th><th scope="col">Booked</th><th scope="col">Grade</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Lakeside</th><td>39.1%</td><td>27.9%</td><td>71%</td><td><b class="grade">A−</b></td></tr>
+              <tr><th scope="row">Hillcrest</th><td>35.0%</td><td>28.8%</td><td>69%</td><td><b class="grade">B+</b></td></tr>
+              <tr><th scope="row">Riverside</th><td>31.4%</td><td>30.2%</td><td>64%</td><td><b class="grade">B</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="record__foot"><span>Closed, checked and paid</span><b>Nov 3</b></p>
+      </figure>
     </div>
-    <div class="bento">
-      <article class="sheet b-7">
-        <h3>Your books <small>Bottom Line</small></h3>
-        <p>Front-to-back accounting for every practice: deposits matched to the day sheet, transactions categorized nightly, bills paid on schedule, vendors reconciled, 1099s on time, Workspace collections posted. A month-end summary with EBITDA by practice by the fifth, tax-ready every month.</p>
-        <table class="ledger">
-          <caption>Sample month-end, from the demo group</caption>
-          <tbody>
-            <tr><th scope="row">September close</th><td>Closed Oct 3, ties out</td></tr>
-            <tr><th scope="row">Uncategorized transactions</th><td class="fig">0 of 1,284</td></tr>
-            <tr><th scope="row">EBITDA, group</th><td class="fig">$412k, 39.1%</td></tr>
-            <tr><th scope="row">Vendors paid, 1099s ready</th><td class="fig">46 and 46</td></tr>
-          </tbody>
-        </table>
-      </article>
-      <article class="sheet b-5">
-        <h3>Payroll <small>Payday</small></h3>
-        <p>Every period run through your payroll provider: you approve, we do the rest. Hours paid checked against hours logged for every person, overtime and corrections caught before approval, labor as a share of collections by office.</p>
-        <table class="ledger">
-          <caption>Sample pay period, from the demo group</caption>
-          <tbody>
-            <tr><th scope="row">Period ending Oct 23</th><td>Ran Oct 25, 63 of 63</td></tr>
-            <tr><th scope="row">Corrections caught before the run</th><td class="fig">2, $418</td></tr>
-            <tr><th scope="row">Labor as a share of collections</th><td class="fig">27.9%</td></tr>
-          </tbody>
-        </table>
-      </article>
-      <article class="sheet b-4">
-        <h3>Staff scheduling <small>Roster</small></h3>
-        <p>Every office’s week built to the doctor’s day and the hygiene columns, with your office managers. Time-off, swaps, open shifts and time tickets resolved in one place.</p>
-      </article>
-      <article class="sheet b-4">
-        <h3>Attendance <small>On Time</small></h3>
-        <p>Punches against the roster, every day, every person: lates, call-outs and no-shows this month and this year. Missed clock-ins fixed without the owner touching them.</p>
-      </article>
-      <article class="sheet b-4">
-        <h3>HR records <small>Staff File</small></h3>
-        <p>When attendance crosses your policy, the warning letter is drafted for a signature. Every write-up and document in one file per person, compliance records current.</p>
-      </article>
-      <article class="sheet b-12">
-        <h3>Your SEO and SEM <small>Curb Appeal</small></h3>
-        <p>How new patients find you, graded every month with a letter per practice and a trend: Google rankings for the searches that matter in your town, ad spend and cost per new-patient call, reviews, rating and response time. Tied to Call Check, so a new patient counts when the visit books, not when an ad is clicked. Data arrives one way from Huddle’s marketing audit platform; Huddle never writes back.</p>
-      </article>
-    </div>
-    <div class="board__lock"><p class="board__owners">Owners only.</p><p>The server refuses everyone else, admins included, and logs the attempt. On the first Monday of the month an owner of six practices opens Pulse to last month closed with EBITDA, payroll checked, vendors paid, rosters filled and a report card for every office. Nothing to export, sign or chase.</p></div>
+    <p class="pulse__lock"><b>Owners only.</b> The server refuses everyone else, admins included, and logs the attempt.</p>
   </div>
 </section>
 
@@ -221,34 +403,34 @@
       <p class="lead">The job was never the spreadsheets. It was the patients, the team and the schedule.</p>
     </div>
     <div class="day__pair">
-      <div class="sheet day__col">
+      <div class="card day__col">
         <h3>Before</h3>
         <ol class="times">
           <li><time class="fig">7:45 AM</time><span>Six spreadsheets, three inboxes, forty unread emails.</span></li>
           <li><time class="fig">9:30 AM</time><span>Two hours on hold: three claims denied for a missing attachment.</span></li>
           <li><time class="fig">12:10 PM</time><span>The new hire asks how to quote bonding, for the fourth time.</span></li>
           <li><time class="fig">3:00 PM</time><span>A new patient’s 11:52 call was never returned.</span></li>
-          <li><time class="fig">6:15 PM</time><span>Still here, two gaps in tomorrow’s schedule.</span></li>
+          <li><time class="fig">6:15 PM</time><span>Still here, two gaps in tomorrow’s schedule and a shift nobody covered.</span></li>
         </ol>
-        <p class="day__total"><span>Hours on chores, not patients</span><b>5.5 hrs</b></p>
+        <p class="day__total"><span>Hours on chores, not patients</span><b class="fig">5.5 hrs</b></p>
       </div>
-      <div class="sheet day__col day__col--after">
+      <div class="card day__col day__col--after">
         <h3>With Huddle</h3>
         <ol class="times">
-          <li><time class="fig">7:45 AM</time><span>Read the brief: 19 of 23 claims resolved overnight, two gaps filled.</span></li>
+          <li><time class="fig">7:45 AM</time><span>Read the brief: 19 of 23 claims resolved overnight, both gaps filled by Voice.</span></li>
           <li><time class="fig">7:52 AM</time><span>Approve the four that need you, fix already drafted. Seven minutes.</span></li>
           <li><time class="fig">11:53 AM</time><span>The missed caller was texted two openings and booked.</span></li>
           <li><time class="fig">12:10 PM</time><span>The new hire asks the Dental Wiki, not you.</span></li>
-          <li><time class="fig">4:30 PM</time><span>Home on time; the owner saw the week in Pulse.</span></li>
+          <li><time class="fig">4:30 PM</time><span>Home on time. Friday’s open shift was picked up in Crew.</span></li>
         </ol>
-        <p class="day__total"><span>Hours on chores, not patients</span><b>25 min</b></p>
+        <p class="day__total"><span>Hours on chores, not patients</span><b class="fig">25 min</b></p>
       </div>
     </div>
     <dl class="figures" aria-label="Outcomes">
-      <div><dt>Back in each office manager’s week</dt><dd>6 hrs</dd></div>
-      <div><dt>Fewer claims aged past 90 days, first quarter</dt><dd>31%</dd></div>
-      <div><dt>Missed new-patient calls recovered by text in five minutes</dt><dd>84%</dd></div>
-      <div><dt>Paper an owner touches to close the books, run payroll or file 1099s</dt><dd>0</dd></div>
+      <div><dt>Back in each office manager’s week</dt><dd class="fig">6 hrs</dd></div>
+      <div><dt>Fewer claims aged past 90 days, first quarter</dt><dd class="fig">31%</dd></div>
+      <div><dt>Missed new-patient calls recovered by text in five minutes</dt><dd class="fig">84%</dd></div>
+      <div><dt>Paper an owner touches to close the books or run payroll</dt><dd class="fig">0</dd></div>
     </dl>
   </div>
 </section>
@@ -260,18 +442,9 @@
       <p class="lead">A service delivered as software. The AI works the queues; a dental operations team that has run front desks and closed books checks what it isn’t sure about. You see one product and pay for work done.</p>
     </div>
     <ol class="steps">
-      <li>
-        <h3>Connect</h3>
-        <p>Your practice management system, payer portals, phones, financing partners, bank feeds and payroll provider. Two weeks, no migration; your systems stay the system of record.</p>
-      </li>
-      <li>
-        <h3>Huddle works the queues</h3>
-        <p>Overnight and all day, from claims to rosters. Anything the AI isn’t sure about goes to our operations team before it reaches you.</p>
-      </li>
-      <li>
-        <h3>You press the button</h3>
-        <p>The office manager approves the few that need judgment; the owner reads what happened. Every action is written back under a name.</p>
-      </li>
+      <li><span class="step__n fig">1</span><h3>Connect</h3><p>Your practice management system, payer portals, phones, financing partners, bank feeds, payroll and time clock. Two weeks, no migration; your systems stay the system of record.</p></li>
+      <li><span class="step__n fig">2</span><h3>Huddle works the queues</h3><p>Overnight and all day, from claims to rosters. Anything the AI isn’t sure about goes to our operations team before it reaches you.</p></li>
+      <li><span class="step__n fig">3</span><h3>You press the button</h3><p>Managers approve the few that need judgment; the owner reads what happened. Every action is written back under a name.</p></li>
     </ol>
 
     <div class="integrations" id="integrations">
@@ -279,18 +452,20 @@
         <h3>Keep your practice management system. Huddle plugs in behind it.</h3>
         <p>Connections are live, in development or on the roadmap. Don’t see yours? Huddle also reads any CSV or XLSX export, so no group waits on an integration to start.</p>
       </div>
-      <table class="itable">
-        <caption class="visually-hidden">Systems Huddle connects to, by kind</caption>
-        <tbody>
-          <tr><th scope="row">Practice management</th><td>Eaglesoft, Dentrix, Open Dental</td></tr>
-          <tr><th scope="row">Cloud PMS</th><td>CareStack, Dentrix Ascend, Curve Dental, Denticon, tab32, Fuse, Oryx</td></tr>
-          <tr><th scope="row">Phones and calls</th><td>CallRail, Weave, RingCentral, Twilio</td></tr>
-          <tr><th scope="row">Payers</th><td>Delta, MetLife, Aetna, Cigna portals</td></tr>
-          <tr><th scope="row">Financing</th><td>Sunbit, CareCredit</td></tr>
-          <tr><th scope="row">Payroll, time and books</th><td>Gusto, ADP, Sling, QuickBooks</td></tr>
-          <tr><th scope="row">Google</th><td>Business Profile for reviews and rankings, Ads for spend and calls, Workspace for sign-in and drive</td></tr>
-        </tbody>
-      </table>
+      <div class="scroll">
+        <table class="itable">
+          <caption class="visually-hidden">Systems Huddle connects to, by kind</caption>
+          <tbody>
+            <tr><th scope="row">Practice management</th><td>Eaglesoft, Dentrix, Open Dental</td></tr>
+            <tr><th scope="row">Cloud PMS</th><td>CareStack, Dentrix Ascend, Curve Dental, Denticon, tab32, Fuse, Oryx</td></tr>
+            <tr><th scope="row">Phones and calls</th><td>CallRail, Weave, RingCentral, Twilio</td></tr>
+            <tr><th scope="row">Payers</th><td>Delta, MetLife, Aetna, Cigna portals and electronic remittances</td></tr>
+            <tr><th scope="row">Financing</th><td>Sunbit, CareCredit</td></tr>
+            <tr><th scope="row">Payroll, time and books</th><td>Gusto, ADP, Sling, QuickBooks, bank and card feeds</td></tr>
+            <tr><th scope="row">Google</th><td>Business Profile for reviews and rankings, Ads for spend and calls, Workspace for sign-in and drive</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </div>
 </section>
@@ -299,45 +474,43 @@
   <div class="container">
     <div class="split-head">
       <h2 id="price-head">Pay for work done, not seats.</h2>
-      <p class="lead">A platform fee per practice, then a share of what we actually work: claims collected, balances recovered, books closed, payroll periods run. Every plan includes the operations team.</p>
+      <p class="lead">A platform fee per practice, then a share of what we actually work: claims collected, payments posted, chairs filled, books closed, payroll periods checked. Every plan includes the operations team.</p>
     </div>
     <div class="plans">
-      <article class="plan sheet">
-        <h3>Workspace</h3>
-        <p class="plan__for">For office managers</p>
+      <article class="plan card">
+        <h3>Start with one app</h3>
+        <p class="plan__for">Where it hurts most</p>
         <ul>
-          <li>Unlimited office manager and front desk seats</li>
-          <li>Insurance AR and patient balances worked end to end</li>
-          <li>Recall calls fill gaps by voice and text</li>
-          <li>Every call scored, coaching included</li>
-          <li>Dental Wiki built from your standards in week one</li>
+          <li>Any one of the eight apps, at as many practices as you like</li>
+          <li>Unlimited seats for your team</li>
+          <li>Connected to your PMS and phones in two weeks</li>
+          <li>Add the next app any month; the data is already there</li>
         </ul>
-        <p class="plan__terms">Per practice, plus a share of AR collected, balances recovered and recall visits booked.</p>
+        <p class="plan__terms">Per practice, plus a share of the work done in that app.</p>
         <a class="btn btn--card" href="#contact">Contact sales</a>
       </article>
-      <article class="plan plan--lead">
+      <article class="plan card plan--lead">
         <h3>Huddle Complete</h3>
-        <p class="plan__for">Workspace and Pulse. Most groups.</p>
+        <p class="plan__for">All eight apps. Most groups.</p>
         <ul>
-          <li>Everything in Workspace and Pulse, front desk to back office</li>
+          <li>Front office, insurance, books, HR, schedules and Pulse</li>
           <li>A dedicated operations lead for your group</li>
-          <li>Monthly close, EBITDA, payroll and 1099s included</li>
+          <li>Monthly close, EBITDA, payroll checks and 1099s included</li>
           <li>Group leaderboards, owner brief, partner reporting</li>
         </ul>
         <p class="plan__terms">Per practice, with volume pricing from ten locations.</p>
-        <a class="btn btn--card" href="#contact">Contact sales</a>
+        <a class="btn btn--brand" href="#contact">Contact sales</a>
       </article>
-      <article class="plan sheet">
-        <h3>Pulse</h3>
-        <p class="plan__for">For owners</p>
+      <article class="plan card">
+        <h3>Back office</h3>
+        <p class="plan__for">RCM, Finance, HR, Crew and Pulse</p>
         <ul>
-          <li>Books reconciled to your PMS, closed monthly with EBITDA</li>
-          <li>Bills paid, vendors tracked, 1099s filed</li>
-          <li>Rosters, attendance, warnings and compliance records</li>
-          <li>Payroll run and checked against hours logged</li>
-          <li>Rankings, ads and reviews graded monthly</li>
+          <li>Insurance payments posted and short pays appealed</li>
+          <li>Books closed monthly with EBITDA by practice</li>
+          <li>Rosters, attendance, time off and staff files</li>
+          <li>Payroll checked against hours before every run</li>
         </ul>
-        <p class="plan__terms">Per practice per month, bookkeeping, bill pay, payroll and the report card included.</p>
+        <p class="plan__terms">Per practice per month; bookkeeping and payroll checks included.</p>
         <a class="btn btn--card" href="#contact">Contact sales</a>
       </article>
     </div>
@@ -349,15 +522,15 @@
   <div class="container">
     <div class="split-head">
       <h2 id="sec-head">Boring where it should be boring.</h2>
-      <p class="lead">AI that touches claims, balances and payroll has to be trustworthy before it is clever. Every rule below is enforced on the server.</p>
+      <p class="lead">AI that touches claims, payments, payroll and patients has to be trustworthy before it is clever. Every rule below is enforced on the server, in every app.</p>
     </div>
     <dl class="rules">
-      <div><dt>Roles the server enforces</dt><dd>Owner, admin, central team, office manager, front desk: each sees only their practices. Pulse opens for owners alone, and every refused request is logged.</dd></div>
-      <div><dt>Every AI action is ledgered</dt><dd>Each claim worked, text sent, transaction categorized and roster change goes to an append-only ledger: what, why and who approved it.</dd></div>
+      <div><dt>One sign-in, roles the server enforces</dt><dd>Owner, admin, central team, office manager, front desk, employee: each sees only their practices and their apps. Pulse opens for owners alone, and every refused request is logged.</dd></div>
+      <div><dt>Every AI action is ledgered</dt><dd>Each claim worked, payment posted, text sent, line categorised and roster change goes to an append-only ledger: what, why and who approved it.</dd></div>
       <div><dt>A human where it counts</dt><dd>Money leaving, a patient conversation, a warning letter, a payroll correction: the AI drafts, a person approves.</dd></div>
-      <div><dt>HIPAA-aligned by design</dt><dd>Minimum-necessary access per role and practice, named accounts, Google sign-in, session limits, encryption in transit and at rest, US data residency, and a Business Associate Agreement with every customer.</dd></div>
-      <div><dt>Nothing can be wiped</dt><dd>A snapshot before every write, kept 400 days with a nightly copy to a drive you own. Syncs block on empty data or a 20%+ row drop; documents keep every version.</dd></div>
-      <div><dt>One-way where it should be</dt><dd>Open Chair and Curb Appeal only receive data; Huddle cannot write to either. Your PMS, books and payroll stay the system of record, so you can leave any time with everything.</dd></div>
+      <div><dt>HIPAA-aligned by design</dt><dd>Minimum-necessary access per role and practice, named accounts, session limits, encryption in transit and at rest, US data residency, and a Business Associate Agreement with every customer.</dd></div>
+      <div><dt>Nothing can be wiped</dt><dd>A snapshot before every write, kept 400 days with a nightly copy to a drive you own. Syncs stop on empty data or a sudden drop in rows; documents keep every version.</dd></div>
+      <div><dt>Your systems stay the record</dt><dd>Your PMS, books and payroll stay the system of record, and marketing data only ever flows in. Leave any time with everything.</dd></div>
     </dl>
   </div>
 </section>
@@ -366,15 +539,14 @@
   <div class="container faq__grid">
     <h2 id="faq-head">Asked at almost every demo.</h2>
     <div class="faq__list">
-      <details open><summary>Does Huddle replace our practice management system?</summary><p>No. Eaglesoft, Dentrix, Open Dental, CareStack or whichever you run stays the system of record for the chart, the schedule and the ledger. Huddle connects behind it, works the queues, and writes the results back. Your team keeps the tools they know.</p></details>
-      <details><summary>What does the AI do, and what do people do?</summary><p>The AI does the repetitive work: reading aging reports, checking payer portals, pulling EOBs, correcting codes, resubmitting, texting patients, categorizing transactions, building rosters, scoring calls. Our operations team, people who have run dental front desks and closed dental books, reviews anything the AI isn’t confident about. Your office manager approves the few items that need judgment about a patient or a payer. Money never leaves and no warning letter goes out without a human approval.</p></details>
-      <details><summary>How long does it take to go live?</summary><p>About two weeks for most groups. Week one: we connect your PMS, phones, financing and bank feeds, load your standards into the Dental Wiki, and set roles. Week two: office managers work their real queues alongside our team. There is no data migration because Huddle reads what your systems already hold.</p></details>
-      <details><summary>What can an office manager see?</summary><p>Their own practice: its queues, recall calls, daily audits, phone coaching, the financing leaderboard, team training and the daily huddle. They approve, comment and resolve. They cannot see other practices or Pulse. The server enforces this on every request; rows for other practices are never sent to their browser.</p></details>
-      <details><summary>Does the voice AI really call my patients?</summary><p>Yes. Open Chair calls patients who are due for a check-up, in the hours and attempt limits you set, and only after your consent and disclosure rules are in place. It greets by name, says why it’s calling, offers two real openings and books the one they choose. It never discusses clinical findings, insurance details or balances; those go to your manager. Asked whether it is a person, it says honestly that it is the office’s automated assistant. If someone says stop, it stops. Every call summary and recording is in Workspace the next morning.</p></details>
-      <details><summary>Is Pulse really owners-only?</summary><p>Yes. The owner pages (your books, staff scheduling, attendance, HR records, payroll and your SEO and SEM) open only for accounts with the owner role. Admins who are not owners are refused by the server, and each refusal is logged. Everyone else sees a lock in the sidebar.</p></details>
-      <details><summary>How is pricing structured?</summary><p>A platform fee per practice, then a share of the work actually done: AR collected, balances recovered, books closed, payroll periods run. Volume pricing from ten practices. No long contracts. We quote after a 20-minute call where we look at your numbers together.</p></details>
+      <details open><summary>Do we need all eight apps?</summary><p>No. Each app stands alone, and most groups start with the one that hurts most: Workspace where AR is high, Voice where chairs sit empty, Finance where the month-end is late. Because the apps share one login and one set of numbers, the next one you add starts with your data already in it.</p></details>
+      <details><summary>Does Huddle replace our practice management system?</summary><p>No. Eaglesoft, Dentrix, Open Dental, CareStack or whichever you run stays the system of record for the chart, the schedule and the ledger. Huddle connects behind it, works the queues, and writes the results back. Your team keeps the tools they know.</p></details>
+      <details><summary>What does the AI do, and what do people do?</summary><p>The AI does the repetitive work: reading aging reports, checking payer portals, posting remittances, texting and calling patients, categorising bank lines, building rosters, scoring calls. Our operations team, people who have run dental front desks and closed dental books, reviews anything the AI isn’t confident about. Your managers approve the few items that need judgment. Money never leaves and no warning letter goes out without a human approval.</p></details>
+      <details><summary>Does the voice AI really call my patients?</summary><p>Yes. Voice calls patients who are due, in the hours and attempt limits you set, and only after your consent and disclosure rules are in place. It greets by name, says why it’s calling, offers two real openings and books the one they choose. It never discusses clinical findings, insurance details or balances; those go to your manager. Asked whether it is a person, it says honestly that it is the office’s automated assistant. If someone says stop, it stops.</p></details>
+      <details><summary>How long does it take to go live?</summary><p>About two weeks for most groups. Week one: we connect your PMS, phones, bank feeds and payroll, load your standards into the Dental Wiki, and set roles. Week two: your team works real queues alongside ours. There is no data migration because Huddle reads what your systems already hold.</p></details>
+      <details><summary>Can employees use it on their phones?</summary><p>Yes. Staff see their own schedule, swap and pick up shifts, request time off and read their pay history in Crew and HR from any phone. They see nothing about other people, and nothing from Pulse.</p></details>
+      <details><summary>Is Pulse really owners-only?</summary><p>Yes. Pulse opens only for accounts with the owner role. Admins who are not owners are refused by the server, and each refusal is logged.</p></details>
       <details><summary>Where does our data live, and can we leave?</summary><p>In the United States, encrypted in transit and at rest, with a nightly copy to a drive you own. We sign a Business Associate Agreement before any patient data is loaded. Because Huddle writes back to your own systems, leaving means turning it off. Everything stays where it already was.</p></details>
-      <details><summary>Can we start with Workspace only, or Pulse only?</summary><p>Yes. Many groups start with Workspace at two offices where AR hurts most, then add Pulse when the owner is ready to hand off the books. Others start with Pulse because the month-end is the pain. Each product stands alone; together they share one set of numbers.</p></details>
     </div>
   </div>
 </section>
@@ -383,13 +555,13 @@
   <div class="container contact__grid">
     <div class="contact__copy">
       <h2 id="contact-head">See your own offices in Huddle.</h2>
-      <p class="lead">Bring last month’s aging report and your call volume. In twenty minutes we’ll show what Huddle would have worked overnight, what your office managers would have approved, and what your owner would have seen in Pulse.</p>
+      <p class="lead">Bring last month’s aging report and your call volume. In twenty minutes we’ll show what Huddle would have worked overnight, what your managers would have approved, and what your owner would have seen in Pulse.</p>
       <address class="contact__facts">
         <p><b>Huddle Dental Inc.</b><br>One Gateway Center, Suite 2600<br>Newark, NJ 07102</p>
         <p>Sales and support: <a href="tel:+17326101469">(732) 610-1469</a><br><a href="mailto:admin@huddle.dental">admin@huddle.dental</a><br>Weekdays, 8 AM to 8 PM Eastern</p>
       </address>
     </div>
-    <form class="form sheet" id="demoForm" data-sent="false" data-endpoint="" novalidate>
+    <form class="form card" id="demoForm" data-sent="false" data-endpoint="" novalidate>
       <div class="fields">
         <h3>Book a demo</h3>
         <div class="f2">
@@ -402,11 +574,11 @@
           <div class="field"><label for="f-size">Number of practices</label><select id="f-size" name="size"><option>1</option><option value="2–3">2 to 3</option><option value="4–9" selected>4 to 9</option><option value="10–24">10 to 24</option><option>25+</option></select></div>
         </div>
         <div class="f2">
-          <div class="field"><label for="f-role">Your role</label><select id="f-role" name="role"><option>Office manager</option><option>Regional / operations manager</option><option>Owner / dentist</option><option>Central team (billing, AR)</option><option>Other</option></select></div>
-          <div class="field"><label for="f-prod">Interested in</label><select id="f-prod" name="product"><option>Huddle Complete</option><option>Workspace (office managers)</option><option>Pulse (owners)</option><option>Not sure yet</option></select></div>
+          <div class="field"><label for="f-role">Your role</label><select id="f-role" name="role"><option>Office manager</option><option>Regional / operations manager</option><option>Owner / dentist</option><option>Central team (billing, AR)</option><option>HR or bookkeeping</option><option>Other</option></select></div>
+          <div class="field"><label for="f-prod">Interested in</label><select id="f-prod" name="product"><option>Huddle Complete (all eight apps)</option><option>Workspace (office managers)</option><option>Voice (recall calls)</option><option>CallScore (phone coaching)</option><option>RCM (insurance posting)</option><option>Finance (books)</option><option>HR (staff files and payroll checks)</option><option>Crew (schedules and time)</option><option>Pulse (owners)</option><option>Not sure yet</option></select></div>
         </div>
-        <div class="field"><label for="f-note">What hurts most right now? (optional)</label><textarea id="f-note" name="note" rows="2" placeholder="e.g. AR over 90 days, month-end close, training new front desk staff"></textarea></div>
-        <button class="btn btn--ink" type="submit">Request my demo</button>
+        <div class="field"><label for="f-note">What hurts most right now? (optional)</label><textarea id="f-note" name="note" rows="2" placeholder="e.g. AR over 90 days, empty chairs, month-end close"></textarea></div>
+        <button class="btn btn--brand" type="submit">Request my demo</button>
         <p class="form__help" id="formHelp" aria-live="polite">We reply within one business day. No patient data is needed for the first call.</p>
       </div>
       <p class="ok" role="status">Thanks! We’ll be in touch within one business day to set up your 20 minutes.</p>
@@ -418,29 +590,50 @@
 
 <footer class="footer">
   <div class="container">
-    <p class="footer__line">Workspace for office managers. Pulse for owners. Every empty chair gets a call.</p>
-    <nav class="footer__links" aria-label="Footer">
-      <a href="#workspace">Workspace</a>
-      <a href="#pulse">Pulse</a>
-      <a href="#how">How it works</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#integrations">Integrations</a>
-      <a href="#faq">FAQ</a>
-      <a href="#security">Security</a>
-      <a href="#contact">Contact</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
-      <a href="#contact">HIPAA and BAA</a>
-    </nav>
+    <div class="footer__top">
+      <a class="lockup lockup--footer" href="#top" aria-label="Huddle, back to top">
+        <img class="hd-mark" src="assets/huddle-mark.svg" width="30" height="30" alt="">
+        <b>Huddle</b>
+      </a>
+      <p class="footer__line">Every desk in the practice, worked by one AI.</p>
+    </div>
+    <div class="footer__cols">
+      <nav aria-label="Apps">
+        <h3>Apps</h3>
+        <a href="#workspace">Workspace</a>
+        <a href="#voice">Voice</a>
+        <a href="#callscore">CallScore</a>
+        <a href="#rcm">RCM</a>
+        <a href="#finance">Finance</a>
+        <a href="#hr">HR</a>
+        <a href="#crew">Crew</a>
+        <a href="#pulse">Pulse</a>
+      </nav>
+      <nav aria-label="Company">
+        <h3>Huddle</h3>
+        <a href="#how">How it works</a>
+        <a href="#integrations">Integrations</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <nav aria-label="Trust">
+        <h3>Trust</h3>
+        <a href="#security">Security</a>
+        <a href="#contact">HIPAA and BAA</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
     <div class="footer__legal">
       <p>© <span id="year">2026</span> Huddle Dental Inc., huddle.dental</p>
-      <p>Eaglesoft, Dentrix, Open Dental, CareStack and all other product names are trademarks of their respective owners. Listed integrations are live, in development or on the roadmap.</p>
+      <p>Eaglesoft, Dentrix, Open Dental, CareStack and all other product names are trademarks of their respective owners. Listed integrations are live, in development or on the roadmap. Sample data on this page is made up.</p>
     </div>
   </div>
 </footer>
 
-<div class="sticky-cta"><a class="btn btn--ink" href="#contact">Book a demo</a></div>
+<div class="sticky-cta"><a class="btn btn--brand" href="#contact">Book a demo</a></div>
 
-<script src="assets/app.js?v=20261115" defer></script>
+<script src="assets/app.js?v=20261201" defer></script>
 </body>
 </html>

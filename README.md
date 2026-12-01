@@ -1,19 +1,20 @@
 # Huddle — marketing website
 
 Static marketing site for **Huddle** (huddle.dental), the AI operating layer for dental groups.
-Two products: **Workspace** for office managers (queues that work themselves, Blind Spots, Call Check,
-the Dental Wiki, a financing leaderboard, the daily huddle) and **Pulse** for owners (Bottom Line, Roster,
-On Time, Staff File and Payday, run as a service). The copy is the product vision, not a description of
-the current internal dashboard.
+Eight apps on one login, shown by desk: **Workspace** (office managers), **Voice** (recall calls and texts),
+**CallScore** (phone coaching), **RCM** (insurance payment posting), **Finance** (books), **HR** (staff files,
+time off, payroll checks), **Crew** (rosters, shifts, clock-ins) and **Pulse** (the owners' screen). The copy
+is the product vision, not a description of the current internal apps.
 
 No build step. Everything lives in `site/`:
 
 | Path | What it is |
 | --- | --- |
-| `site/index.html` | The landing page (interactive queue demo, two products, before/after day, six Workspace themes, outcomes, Pulse, how it works, pricing, testimonials, integrations wall, security, FAQ, demo form) |
-| `site/assets/styles.css` | Design system and all component styles (light + dark) |
-| `site/assets/app.js` | Nav, mobile menu, the "Work this queue" demo, count-up, form handling |
-| `site/assets/favicon.svg` | Favicon / logo mark |
+| `site/index.html` | The landing page (interactive queue demo, suite map, a section per app, Pulse, before/after day, how it works, integrations, pricing, security, FAQ, demo form) |
+| `site/assets/site.css` | Design system and all component styles for the landing page (light + dark) |
+| `site/assets/app.js` | Nav, mobile menu, the "Work this queue" demo, form handling |
+| `site/assets/huddle-mark.svg` | The logo (Logo D), one file used everywhere; `huddle-icon-*.png` and `huddle-og.png` are rendered from it |
+| `site/assets/styles.css` | Old styles, still used by the privacy and terms stubs |
 | `site/privacy.html`, `site/terms.html` | Placeholder legal pages |
 | `site/_headers` | Security headers for Cloudflare Pages / Netlify |
 
