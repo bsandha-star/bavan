@@ -180,6 +180,7 @@
         if (i === lis.length - 1) {
           runBar.style.transform = 'scaleX(1)';
           runLabel.textContent = 'Done: ' + human + ' need you';
+          demoTitle.textContent = Q.title.split(':')[0] + ': all ' + Q.total + ' worked';
           runHint.textContent = Q.total + ' items worked in ' + (reduce ? 'a moment' : Math.round(lis.length * step / 1000) + ' seconds') + '. ' + done + ' resolved and written back to your PMS. ' + human + ' need a human, each with the fix drafted. Pick another queue to run it again.';
           running = false;
         }

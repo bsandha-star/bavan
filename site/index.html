@@ -67,7 +67,7 @@
       </button>
     </div>
   </div>
-  <div class="mobile-menu" id="mobileMenu" data-open="false">
+  <nav class="mobile-menu" id="mobileMenu" data-open="false" aria-label="Menu">
     <div class="container">
       <p class="mobile-menu__head">The apps</p>
       <div class="mobile-menu__apps">
@@ -87,7 +87,7 @@
       <a href="#faq">FAQ</a>
       <a href="https://app.huddle.dental" rel="noopener">Sign in</a>
     </div>
-  </div>
+  </nav>
 </header>
 
 <main id="top">
@@ -561,9 +561,9 @@
         <p>Sales and support: <a class="nowrap" href="tel:+17326101469">(732) 610-1469</a><br><a href="mailto:admin@huddle.dental">admin@huddle.dental</a><br>Weekdays, 8 AM to 8 PM Eastern</p>
       </address>
     </div>
-    <form class="form card" id="demoForm" data-sent="false" data-endpoint="" novalidate>
+    <form class="form card" id="demoForm" data-sent="false" data-endpoint="" novalidate aria-labelledby="form-head">
       <div class="fields">
-        <h3>Book a demo</h3>
+        <h3 id="form-head">Book a demo</h3>
         <div class="f2">
           <div class="field"><label for="f-first">First name</label><input type="text" id="f-first" name="first" autocomplete="given-name" required></div>
           <div class="field"><label for="f-last">Last name</label><input type="text" id="f-last" name="last" autocomplete="family-name" required></div>
@@ -575,7 +575,7 @@
         </div>
         <div class="f2">
           <div class="field"><label for="f-role">Your role</label><select id="f-role" name="role"><option>Office manager</option><option>Regional / operations manager</option><option>Owner / dentist</option><option>Central team (billing, AR)</option><option>HR or bookkeeping</option><option>Other</option></select></div>
-          <div class="field"><label for="f-prod">Interested in</label><select id="f-prod" name="product"><option>Huddle Complete (all eight apps)</option><option>Workspace (office managers)</option><option>Voice (recall calls)</option><option>CallScore (phone coaching)</option><option>RCM (insurance posting)</option><option>Finance (books)</option><option>HR (staff files and payroll checks)</option><option>Crew (schedules and time)</option><option>Pulse (owners)</option><option>Not sure yet</option></select></div>
+          <div class="field"><label for="f-prod">Interested in</label><select id="f-prod" name="product"><option>All eight apps</option><option>Workspace (office managers)</option><option>Voice (recall calls)</option><option>CallScore (phone coaching)</option><option>RCM (insurance posting)</option><option>Finance (books)</option><option>HR (staff files and payroll checks)</option><option>Crew (schedules and time)</option><option>Pulse (owners)</option><option>Not sure yet</option></select></div>
         </div>
         <div class="field"><label for="f-note">What hurts most right now? (optional)</label><textarea id="f-note" name="note" rows="2" placeholder="e.g. AR over 90 days, empty chairs, month-end close"></textarea></div>
         <button class="btn btn--brand" type="submit">Request my demo</button>
