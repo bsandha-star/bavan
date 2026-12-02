@@ -6,8 +6,10 @@ Work here follows the `/ship-it` flow without being asked (build → tests → b
 - The public marketing site for Huddle, published at https://huddle.dental (GitHub Pages from the `gh-pages` branch;
   also reachable at https://bsandha-star.github.io/bavan/). Static HTML/CSS/JS in `site/`, no build step, no framework.
 - Since 30 Nov 2026 the homepage is the owner-reviewed "Inside the practice" design (handoff `Huddle-Dental-Refined-Claude-Handoff`):
-  seven product views (`#product/<name>`, drawn by `site/site.js`), two illustrative Crew pilots (Tally, Penny), a five-minute
-  film with captions, product clips. The copy says what is live and what is planned (appointment confirmations and automatic
+  eight product views (`#product/<name>`, drawn by `site/site.js`), two illustrative Crew pilots (Tally, Penny), a five-minute
+  film with captions, product clips. 2 Dec 2026 (owner chose to port PR #12's ideas): RCM added as the eighth product (no clip:
+  `clip:false` + a `still` sample card), every product has a `who` line ("For ...") on its tile and page, and Pulse lists what
+  it reads (`feeds`, each Live or Planned; only Finance is live). Keep `name:` first in each `apps` entry (check_site.py reads it). The copy says what is live and what is planned (appointment confirmations and automatic
   payroll are planned; Crew pilots are pilots; HR starts with homegrown time tracking): don't change those claims without the owner.
   The demo form, pricing, phone number, Security and Integrations sections were dropped on purpose (owner, 30 Nov 2026).
   `privacy.html` and `terms.html` are still placeholders (the page says so): the owner's lawyer supplies the text.
@@ -56,8 +58,9 @@ Run from the repo root. Open http://127.0.0.1:8080/ . Google Fonts load from the
   and `_headers`/`netlify.toml`/`vercel.json` keep their security headers.
 - `cd tests && npm ci && npx playwright install chromium && node smoke.mjs` (~10 s): every page at desktop
   1366×900 (light) and phone 412×915 (dark): no console errors or exceptions, no missing files, no sideways scroll on
-  the phone; on `index.html` the seven products and four outcomes, the Tally/Penny pilots, the film dialog and its captions,
-  all seven `#product/<name>` pages (sign-in, three steps, own clip) and the old-site link redirects. Other hosts are stubbed,
+  the phone; on `index.html` the eight products (each with its "For ..." line) and four outcomes, the Tally/Penny pilots, the film dialog and its captions,
+  all eight `#product/<name>` pages (sign-in, audience, three steps, own clip or RCM's sample card, Pulse's Live/Planned list)
+  and the old-site link redirects. Other hosts are stubbed,
   so it needs no network. A video the browser stops loading on purpose (`net::ERR_ABORTED` on an `.mp4`) is not a failure.
   Windows without a Playwright browser: `PW_CHROMIUM="C:\Program Files\Google\Chrome\Application\chrome.exe" node smoke.mjs`.
 - Cloud sessions (Playwright's browser download is blocked): `cd tests && npm ci && PW_CHROMIUM=/opt/pw-browsers/chromium node smoke.mjs`.
