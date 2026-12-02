@@ -116,9 +116,13 @@ try {
           check(await page.locator('#productPage:not([hidden]) h1').count() === 1, `${where}: product page ${key} did not open`);
           check((await page.locator('#productPage a.signin').count()) === 1, `${where}: product page ${key} has no team sign-in`);
           check((await page.locator('#productPage .scenarioChoices button').count()) === 3, `${where}: product page ${key} should offer three workflow steps`);
+          if (view.name === 'phone') {
+            const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+            check(wide <= 1, `${where}: product page ${key} is ${wide}px wider than the phone screen`);
+          }
           check(/^Huddle .+ · For \S/.test((await page.locator('#productPage .productHero .kicker').textContent()).trim()), `${where}: product page ${key} does not say who it is for`);
           if (key === 'rcm') {
-            // RCM has no clip yet: its workflow shows the photo instead, and nothing tries to load a missing rcm.mp4.
+            // RCM has no clip yet: its workflow shows an illustrative sample-data card (.clipStill), and nothing tries to load a missing rcm.mp4.
             check((await page.locator('#productPage video').count()) === 0, `${where}: product page rcm shows a video although it has no clip`);
             check((await page.locator('#productPage .feature .clipStill').count()) === 1, `${where}: product page rcm shows no illustrative example in place of its clip`);
             check(/sample data/i.test(await page.locator('#productPage .feature .clipStill').textContent()), `${where}: the rcm example is not labeled as sample data`);
