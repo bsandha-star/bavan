@@ -7,7 +7,7 @@
 // phone (412x915, dark theme): no console errors, no uncaught exceptions, no broken local files,
 // no sideways scrolling on the phone. Requests to other hosts (Google Fonts) are answered with an
 // empty response, so the test never touches the internet.
-// On index.html it also checks the seven products and the Crew pilots, the film dialog, every product address (#product/<name>),
+// On index.html it also checks the eight products (each says who it is for) and the Crew pilots, the film dialog, every product address (#product/<name>),
 // and that the old site's section links open the closest section. The site loads nothing from other hosts.
 import { createServer } from 'node:http';
 import { readFile, readdir, stat } from 'node:fs/promises';
@@ -86,8 +86,10 @@ try {
       }
 
       if (file === 'index.html') {
-        // Home: the platform lists seven products, the outcomes and the questions are drawn, and nothing leaves the site.
-        check((await page.locator('#products a.prod').count()) === 7, `${where}: the platform should list seven products`);
+        // Home: the platform lists eight products, each saying who it is for; the outcomes and the questions are drawn, and nothing leaves the site.
+        check((await page.locator('#products a.prod').count()) === 8, `${where}: the platform should list eight products`);
+        const noWho = await page.locator('#products a.prod').evaluateAll((as) => as.filter((a) => !/^For \S/.test(a.querySelector('.who')?.textContent.trim() || '')).map((a) => a.getAttribute('href')));
+        check(noWho.length === 0, `${where}: products without a "For ..." audience line: ${noWho.join(', ')}`);
         check((await page.locator('.measureList .metric').count()) === 4, `${where}: the outcomes should list four measures`);
         check(await page.locator('#questions details').count() >= 4, `${where}: the practice questions are missing`);
         check((await page.locator('a.signin').first().getAttribute('href')) === 'https://app.huddle.dental', `${where}: the team sign-in does not point at the Huddle app`);
@@ -108,13 +110,31 @@ try {
         await page.locator('#closeFilm').click();
         check(!(await page.locator('#film').evaluate((d) => d.open)), `${where}: the film dialog did not close`);
         // Every product page opens from its address, shows its sign-in and its three workflow steps, and back returns home.
-        for (const key of ['workspace', 'voice', 'callscore', 'hr', 'finance', 'pulse', 'crew']) {
+        for (const key of ['workspace', 'voice', 'callscore', 'rcm', 'hr', 'finance', 'pulse', 'crew']) {
           await page.goto(`${BASE}/index.html#product/${key}`);
           await page.waitForSelector('#productPage:not([hidden]) h1', { timeout: 5000 }).catch(() => {});
           check(await page.locator('#productPage:not([hidden]) h1').count() === 1, `${where}: product page ${key} did not open`);
           check((await page.locator('#productPage a.signin').count()) === 1, `${where}: product page ${key} has no team sign-in`);
           check((await page.locator('#productPage .scenarioChoices button').count()) === 3, `${where}: product page ${key} should offer three workflow steps`);
-          check((await page.locator('#productPage video').getAttribute('src')) === `assets/${key}.mp4`, `${where}: product page ${key} does not play its own clip`);
+          if (view.name === 'phone') {
+            const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+            check(wide <= 1, `${where}: product page ${key} is ${wide}px wider than the phone screen`);
+          }
+          check(/^Huddle .+ · For \S/.test((await page.locator('#productPage .productHero .kicker').textContent()).trim()), `${where}: product page ${key} does not say who it is for`);
+          if (key === 'rcm') {
+            // RCM has no clip yet: its workflow shows an illustrative sample-data card (.clipStill), and nothing tries to load a missing rcm.mp4.
+            check((await page.locator('#productPage video').count()) === 0, `${where}: product page rcm shows a video although it has no clip`);
+            check((await page.locator('#productPage .feature .clipStill').count()) === 1, `${where}: product page rcm shows no illustrative example in place of its clip`);
+            check(/sample data/i.test(await page.locator('#productPage .feature .clipStill').textContent()), `${where}: the rcm example is not labeled as sample data`);
+          } else {
+            check((await page.locator('#productPage video').getAttribute('src')) === `assets/${key}.mp4`, `${where}: product page ${key} does not play its own clip`);
+          }
+          if (key === 'pulse') {
+            // Pulse lists what it reads from the other apps, each marked live or planned (only Finance is live today).
+            const feeds = await page.locator('#productPage .feeds li').evaluateAll((ls) => ls.map((l) => ({ app: l.querySelector('b')?.textContent.trim(), state: l.querySelector('.state')?.textContent.trim() })));
+            check(feeds.length >= 5 && feeds.every((f) => f.state === 'Live' || f.state === 'Planned'), `${where}: Pulse should list what it reads, each marked Live or Planned: ${JSON.stringify(feeds)}`);
+            check(feeds.filter((f) => f.state === 'Live').map((f) => f.app).join() === 'Finance', `${where}: only Finance should be marked live in Pulse's list`);
+          }
         }
         await page.goBack();
         await page.waitForTimeout(200);

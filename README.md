@@ -1,19 +1,19 @@
 # Huddle — marketing website
 
-Static marketing site for **Huddle** (huddle.dental), the AI operating layer for dental groups.
-Two products: **Workspace** for office managers (queues that work themselves, Blind Spots, Call Check,
-the Dental Wiki, a financing leaderboard, the daily huddle) and **Pulse** for owners (Bottom Line, Roster,
-On Time, Staff File and Payday, run as a service). The copy is the product vision, not a description of
-the current internal dashboard.
+Static marketing site for **Huddle** (huddle.dental): the owner-reviewed "Inside the practice" page with eight
+products (Workspace, Voice, Call Score, RCM, HR, Finance, Pulse, Crew), each saying who it is for, two illustrative
+Crew pilots, a film and questions. The copy says what is live, in pilot and planned; `CLAUDE.md` ("What this is") is
+the current description, so read it first.
 
 No build step. Everything lives in `site/`:
 
 | Path | What it is |
 | --- | --- |
-| `site/index.html` | The landing page (interactive queue demo, two products, before/after day, six Workspace themes, outcomes, Pulse, how it works, pricing, testimonials, integrations wall, security, FAQ, demo form) |
-| `site/assets/styles.css` | Design system and all component styles (light + dark) |
-| `site/assets/app.js` | Nav, mobile menu, the "Work this queue" demo, count-up, form handling |
-| `site/assets/favicon.svg` | Favicon / logo mark |
+| `site/index.html` | The homepage (hero, platform, Crew pilots, outcomes, film, questions) |
+| `site/site.js` | The products (`apps = {...}`), product pages (`#product/<name>`), Crew pilots, film dialog, old-link redirects |
+| `site/style.css` | All homepage styles |
+| `site/assets/mark.svg`, `brand.svg` | The Huddle brand kit v1 mark and lockup (don't redraw) |
+| `site/404.html` | Not-found page |
 | `site/privacy.html`, `site/terms.html` | Placeholder legal pages |
 | `site/_headers` | Security headers for Cloudflare Pages / Netlify |
 
