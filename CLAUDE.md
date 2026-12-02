@@ -5,16 +5,19 @@ Work here follows the `/ship-it` flow without being asked (build → tests → b
 ## What this is
 - The public marketing site for Huddle, published at https://huddle.dental (GitHub Pages from the `gh-pages` branch;
   also reachable at https://bsandha-star.github.io/bavan/). Static HTML/CSS/JS in `site/`, no build step, no framework.
-- The page sells the whole suite (v3 redesign, Dec 2026): eight apps by desk, Workspace, Voice, CallScore, RCM, Finance,
-  HR, Crew and Pulse (owners). The copy is product vision, not a description of the current internal apps. Testimonials, contact details, the demo form endpoint and legal pages are
-  placeholders (`PLACEHOLDER` / `TODO (launch)` comments; list in `README.md`).
+- Since 30 Nov 2026 the homepage is the owner-reviewed "Inside the practice" design (handoff `Huddle-Dental-Refined-Claude-Handoff`):
+  seven product views (`#product/<name>`, drawn by `site/site.js`), two illustrative Crew pilots (Tally, Penny), a five-minute
+  film with captions, product clips. The copy says what is live and what is planned (appointment confirmations and automatic
+  payroll are planned; Crew pilots are pilots; HR starts with homegrown time tracking): don't change those claims without the owner.
+  The demo form, pricing, phone number, Security and Integrations sections were dropped on purpose (owner, 30 Nov 2026).
+  `privacy.html` and `terms.html` are still placeholders (the page says so): the owner's lawyer supplies the text.
 - Read `README.md` and `DEPLOY.md` first.
-- **Where it is really live (checked 12 Nov 2026):** https://huddle.dental is served by the Huddle Windows/IIS server
-  (`Server: Microsoft-IIS`), not GitHub Pages, and its homepage is a different copy from `site/index.html`.
-  `bsandha-star.github.io/bavan/` (gh-pages) just redirects there. So merging here does NOT change what visitors see;
-  updating the live site means updating the copy on that server (owner's call). `ADMI-Workspace/website/` holds an
-  identical copy of this site. The Green Valley ownership map that people use is https://app.huddle.dental/green-valley-map-r8q4.html
-  (ADMI-Workspace `public/`); it stays public by the owner's decision — leave it.
+- **Where it is live (checked 30 Nov 2026):** https://huddle.dental is GitHub Pages (`Server: GitHub.com`), source branch `gh-pages`,
+  custom domain `huddle.dental`, DNS in Cloudflare (the IIS server and Squarespace DNS in older docs are gone). `pages.yml` publishes
+  `site/` to `gh-pages` on every push to `main`. `ADMI-Workspace/website/` holds an identical copy (keep them in step). The Green Valley ownership map that
+  people use is https://app.huddle.dental/green-valley-map-r8q4.html (ADMI-Workspace `public/`); it stays public by the owner's decision — leave it.
+- The brand is the Huddle brand kit v1 (flat terracotta `#D26440` tile, ink `#181F1C`, paper `#FCF9F4`): `site/assets/mark.svg` and
+  `brand.svg` are the kit's artwork, verbatim. Don't redraw or recolour them.
 
 ## This repo is PUBLIC
 - Everything committed here is world-readable, and everything in `site/` is published on huddle.dental.
@@ -26,13 +29,12 @@ Work here follows the `/ship-it` flow without being asked (build → tests → b
   Don't delete or move it; edit it only when asked.
 
 ## Layout
-- `site/index.html` the landing page (hero queue demo, suite map `#apps`, one section per app in one pattern, Pulse band,
-  before/after day, how it works + integrations, pricing, security, FAQ, demo form). `site/privacy.html`, `site/terms.html`
-  stubs (they still use the old `assets/styles.css`; leave them).
-- `site/assets/site.css` all index styles (light + dark tokens on `:root`, the app-tile family); `site/assets/app.js` nav,
-  mobile menu, the "Work this queue" demo, demo form; `site/assets/huddle-theme.js` the shared day/night switch.
-- Logo: Logo D (Linked H on the orange tile) is ONE file, `site/assets/huddle-mark.svg` (header, footer, demo, favicon);
-  `huddle-icon-180/192.png` and the share image `huddle-og.png` (1200x630) are rendered from it: re-render if it changes.
+- `site/index.html` the homepage (hero, platform, Crew pilots, outcomes, film, questions); `site/style.css` its styles;
+  `site/site.js` the products (`apps = {...}`), the Crew pilots, hash routes, the film dialog and the old-site link redirects
+  (`oldLinks`). `site/404.html` the not-found page. `site/privacy.html`, `site/terms.html` placeholders (header only was restyled).
+- `site/assets/`: the new site's photos, mp4 clips (`<product>.mp4`) and `practice-film.mp4` (21.9 MB, loaded only on Play), `captions.vtt`,
+  `mark.svg`/`brand.svg`, `favicon.ico`, `huddle-icon-180/192.png`. `styles.css`, `app.js`, `site.css` etc. now serve only the legal pages,
+  `next/` and the ownership map.
 - `site/CNAME` custom domain; `site/_headers` security headers (Cloudflare Pages / Netlify); `netlify.toml`,
   `vercel.json` the same for those hosts.
 - `.github/workflows/`: `pages.yml` publishes `site/` to `gh-pages` on push to `main`; `pr-tests.yml` checks every PR;
@@ -50,12 +52,14 @@ Run from the repo root. Open http://127.0.0.1:8080/ . Google Fonts load from the
 ## Tests / checks
 - `python3 tests/check_site.py` (no dependencies, < 1 s): HTML well-formed (unclosed, misnested or self-closed `<div/>`
   tags), duplicate ids, `lang`/`<title>`/viewport, every local `href`/`src`/CSS `url()` is relative and exists, every
-  `#anchor` exists on its page, `site/CNAME` is exactly `huddle.dental`, and `_headers`/`netlify.toml`/`vercel.json`
-  keep their security headers.
+  `#anchor` exists on its page (`#product/<name>` must be a product `site.js` draws), `site/CNAME` is exactly `huddle.dental`,
+  and `_headers`/`netlify.toml`/`vercel.json` keep their security headers.
 - `cd tests && npm ci && npx playwright install chromium && node smoke.mjs` (~10 s): every page at desktop
   1366×900 (light) and phone 412×915 (dark): no console errors or exceptions, no missing files, no sideways scroll on
-  the phone; on `index.html` the suite map (8 apps, each tile -> its section), the logo file, the mobile menu, the queue demo (every item worked, "Done" state), and the demo form (empty submit refused, filled submit
-  says "Nothing was sent yet" and only hands one mailto: to admin@huddle.dental, no request). Other hosts are stubbed, so it needs no network.
+  the phone; on `index.html` the seven products and four outcomes, the Tally/Penny pilots, the film dialog and its captions,
+  all seven `#product/<name>` pages (sign-in, three steps, own clip) and the old-site link redirects. Other hosts are stubbed,
+  so it needs no network. A video the browser stops loading on purpose (`net::ERR_ABORTED` on an `.mp4`) is not a failure.
+  Windows without a Playwright browser: `PW_CHROMIUM="C:\Program Files\Google\Chrome\Application\chrome.exe" node smoke.mjs`.
 - Cloud sessions (Playwright's browser download is blocked): `cd tests && npm ci && PW_CHROMIUM=/opt/pw-browsers/chromium node smoke.mjs`.
 - CI: `.github/workflows/pr-tests.yml` runs both on every PR (Python 3.12, Node 22, no secrets).
 - Never weaken a check to get green. If `site/CNAME` is meant to change, the owner says so and the check changes in the same PR.
@@ -68,8 +72,9 @@ Run from the repo root. Open http://127.0.0.1:8080/ . Google Fonts load from the
 ## Publish
 - Merging to `main` publishes: `pages.yml` force-pushes `site/` to `gh-pages`, live in about a minute. Claude merges its own PR once CI is green and `/pre-pr` passed.
   The guard hook (`.claude/hooks/guard.js`) asks only for what can't be undone: `--remote` writes, secrets, rollbacks, force pushes outside `claude/` branches, protected files. Deploys and pushes to the main branch go through once `/pre-pr` passed on the commit.
-- Netlify/Vercel/Cloudflare Pages configs exist; GitHub Pages was the intended host (DNS at Squarespace, `DEPLOY.md`),
-  but huddle.dental currently answers from the IIS server (see What this is).
+- Netlify/Vercel/Cloudflare Pages configs exist but GitHub Pages is the host (see What this is). Rollback: re-run `pages.yml`
+  from the previous commit on `main`, or `git revert` the merge. The last revision before the 30 Nov redesign is `gh-pages` `50df13a`
+  (published from `e2b57e5`).
 - Never run `dns-check.yml` (it changes Pages settings) or `screenshot.yml` (force-pushes `evidence`) without the owner.
 
 ## Protected files (`.claude/guard.json`, the hook asks before Read/Edit/Write; it does not see Bash or Grep)
@@ -83,8 +88,9 @@ Run from the repo root. Open http://127.0.0.1:8080/ . Google Fonts load from the
   `vercel.json` has no Permissions-Policy. GitHub Pages, the live host, ignores all three (no custom headers there).
 - Links and assets must be relative (`assets/app.js`, not `/assets/app.js`): the github.io copy lives under `/bavan/`.
 - Theme follows the OS (`prefers-color-scheme`); `:root[data-theme="dark"|"light"]` overrides it. Check every change in
-  both themes; colours are tokens on `:root` in `site.css`.
-- Mobile menu: `#menuBtn` toggles `#mobileMenu[data-open]` and `aria-expanded`; links close it. Check at phone width.
-- Only `index.html` loads `app.js`, and `app.js` assumes `#nav` exists: a new page that loads it without `#nav`
-  throws on load (the smoke test would catch it).
+  both themes; colours are tokens on `:root` in `styles.css`.
+- The homepage is one page: the products and measures are drawn by `site.js`, so a product's text lives in its `apps` entry,
+  not in HTML. A new product needs an `apps` key, `assets/<key>.mp4`, a `.webp` photo, and a place in the smoke test.
+- Old-site section links (`#pricing`, `#contact`, `#products`...) are redirected by `oldLinks` in `site.js`; keep them.
+- Only the legal pages, `next/` and the map load `assets/styles.css`; they are not part of the new design.
 - Assets are cached for a year (`/assets/*` immutable) on Netlify/Cloudflare: rename a file or add `?v=` when it changes.

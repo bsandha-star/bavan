@@ -1,6 +1,6 @@
-/* Huddle marketing site: behaviour (nav, phone menu, the "Work this queue" demo, demo form, sticky CTA).
-   The Huddle mark is one file, assets/huddle-mark.svg: the header, footer, demo button and the hopping ball all use it.
-   No dependencies. */
+/* Huddle marketing site, preview (website/next/): behaviour. Forked from ../assets/app.js; same ids and queue data.
+   Changes: no middle-dot strings, the progress bar moves by transform, the mark pulses by transform only,
+   the form marks invalid fields with aria-invalid. No dependencies. */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -76,8 +76,8 @@
       more: 3, moreDone: 3
     },
     oc: {
-      title: 'Open chairs: 6 openings tomorrow', total: 6,
-      hint: 'One press. Voice calls the patients who are due, offers each of them two real times, books the one they pick, and texts the ones who didn\'t answer. You get the chairs filled and the one caller who asked for you.',
+      title: 'Open Chair: 6 openings tomorrow', total: 6,
+      hint: 'One press. Open Chair calls the patients who are due, offers each of them two real times, books the one they pick, and texts the ones who didn\'t answer. You get the chairs filled and the one caller who asked for you.',
       items: [
         { t: 'Thu 9:20, hygiene, Dr. Lopez', s: 'Open since a cancellation', d: 'Called Maria R., due 4 months. "Thursday at nine twenty works." Booked, reminder sent.', r: 'done' },
         { t: 'Thu 10:20, hygiene', s: 'Open', d: 'Called 4 due patients. Two voicemails texted with "reply 1 or 2". Priya L. replied 1. Booked.', r: 'done' },
@@ -108,7 +108,7 @@
   function ensureBall() {
     if (ball) return ball;
     ball = document.createElement('div'); ball.className = 'ball'; ball.hidden = true;
-    ball.innerHTML = '<img class="hd-mark" src="assets/huddle-mark.svg" width="30" height="30" alt="">';
+    ball.innerHTML = '<svg class="hd-mark" viewBox="0 0 32 32" aria-hidden="true"><rect class="hd-tile" width="32" height="32" rx="8" fill="var(--mark-bg)"/><g class="hd-h" fill="var(--mark-glyph)" transform="translate(5.6 5.6) scale(.65)"><circle cx="9" cy="5.6" r="3.4"/><circle cx="23" cy="5.6" r="3.4"/><rect x="5.8" y="10.4" width="6.4" height="19.6" rx="3.2"/><rect x="19.8" y="10.4" width="6.4" height="19.6" rx="3.2"/><rect x="10" y="17" width="12" height="4.4" rx="2.2"/></g></svg>';
     demoEl.appendChild(ball); return ball;
   }
   function centerOf(el) {
@@ -180,7 +180,6 @@
         if (i === lis.length - 1) {
           runBar.style.transform = 'scaleX(1)';
           runLabel.textContent = 'Done: ' + human + ' need you';
-          demoTitle.textContent = Q.title.split(':')[0] + ': all ' + Q.total + ' worked';
           runHint.textContent = Q.total + ' items worked in ' + (reduce ? 'a moment' : Math.round(lis.length * step / 1000) + ' seconds') + '. ' + done + ' resolved and written back to your PMS. ' + human + ' need a human, each with the fix drafted. Pick another queue to run it again.';
           running = false;
         }
@@ -212,23 +211,8 @@
      it opens the visitor's e-mail app with the request addressed to admin@huddle.dental. */
   var form = $('#demoForm');
   if (form) {
-    var help = $('#formHelp'), usualNote = help ? help.textContent : '';
-    /* The help line names the fields still marked invalid: "Please fill in: first name. Work email is not a valid email address." */
-    var label = function (f) { var l = form.querySelector('label[for="' + f.id + '"]'); return l ? l.textContent.trim() : f.name; };
-    var showProblems = function () {
-      if (!help) return;
-      var bad = $$('[aria-invalid="true"]', form);
-      if (!bad.length) { help.textContent = usualNote; delete help.dataset.missing; return; }
-      var empty = bad.filter(function (f) { return f.validity.valueMissing; }).map(function (f) { return label(f).toLowerCase(); });
-      var wrong = bad.filter(function (f) { return !f.validity.valueMissing; }).map(function (f) { return label(f) + (f.type === 'email' ? ' is not a valid email address.' : ' is not valid.'); });
-      help.textContent = ((empty.length ? 'Please fill in: ' + empty.join(', ') + '. ' : '') + wrong.join(' ')).trim();
-      help.dataset.missing = '1';
-    };
-    /* a corrected field loses its invalid mark at once, and the help line follows */
-    form.addEventListener('input', function (e) {
-      if (e.target.hasAttribute('aria-invalid') && e.target.checkValidity()) e.target.removeAttribute('aria-invalid');
-      if (help && help.dataset.missing) showProblems();
-    });
+    /* a corrected field loses its invalid mark at once */
+    form.addEventListener('input', function (e) { if (e.target.hasAttribute('aria-invalid') && e.target.checkValidity()) e.target.removeAttribute('aria-invalid'); });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var required = $$('[required]', form), ok = true;
@@ -237,7 +221,8 @@
         if (valid) f.removeAttribute('aria-invalid'); else f.setAttribute('aria-invalid', 'true');
         if (!valid) ok = false;
       });
-      if (!ok) { showProblems(); required.filter(function (f) { return !f.checkValidity(); })[0].focus(); return; }
+      var help = $('#formHelp');
+      if (!ok) { if (help) help.textContent = 'Fill in the marked fields: name, work email and practice.'; required.filter(function (f) { return !f.checkValidity(); })[0].focus(); return; }
       var endpoint = form.getAttribute('data-endpoint');
       if (form.dataset.busy) return;
       form.dataset.busy = '1'; setTimeout(function () { delete form.dataset.busy; }, 2000);

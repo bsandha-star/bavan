@@ -47,8 +47,7 @@ DNS usually propagates within an hour. Then go back to GitHub Settings → Pages
 
 - https://huddle.dental loads with a padlock and shows the site.
 - https://www.huddle.dental redirects to the apex.
-- The "Work this queue" demo runs; the form says "Nothing was sent yet" and opens a mailto: to admin@huddle.dental (no endpoint yet).
-- The share image `assets/huddle-og.png` is reachable at https://huddle.dental/assets/huddle-og.png (copy it to the live host with the page).
+- The "Work this queue" demo runs; the form shows its thank-you state.
 
 ## Later changes
 
