@@ -127,7 +127,13 @@ try {
             check((await page.locator('#productPage .feature .clipStill').count()) === 1, `${where}: product page rcm shows no illustrative example in place of its clip`);
             check(/sample data/i.test(await page.locator('#productPage .feature .clipStill').textContent()), `${where}: the rcm example is not labeled as sample data`);
           } else {
-            check((await page.locator('#productPage video').getAttribute('src')) === `assets/${key}.mp4`, `${where}: product page ${key} does not play its own clip`);
+            check((await page.locator('#workflowMotion').getAttribute('src')) === `assets/${key}.mp4`, `${where}: product page ${key} does not play its own clip`);
+            // Only Crew carries the front-desk film (owner, 4 Dec 2026): one video with controls, its own file, and the page does not scroll sideways.
+            check((await page.locator('#productPage video').count()) === (key === 'crew' ? 2 : 1), `${where}: product page ${key} shows the wrong number of videos`);
+            if (key === 'crew') {
+              check((await page.locator('#crewFilm').getAttribute('src')) === 'assets/crew-front-desk.mp4', `${where}: the Crew film is not the front-desk video`);
+              check(await page.locator('#crewFilm').evaluate((v) => v.controls), `${where}: the Crew film has no controls`);
+            }
           }
           if (key === 'pulse') {
             // Pulse lists what it reads from the other apps, each marked live or planned (only Finance is live today).
