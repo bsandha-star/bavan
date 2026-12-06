@@ -13,18 +13,18 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Shared files (theme, logo mark) still match their masters in claude-kit/shared
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - name: Shared files (theme, logo mark) still match .shared/manifest.json, i.e. their claude-kit/shared masters at the last sync
         run: node .shared/check.mjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: HTML well-formed, local links and anchors, CNAME, security headers
         run: python3 tests/check_site.py
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: tests/package-lock.json
       - name: Install Playwright (pinned in tests/package-lock.json) and Chromium
         working-directory: tests
         run: npm ci --no-audit --no-fund && npx playwright install --with-deps chromium
