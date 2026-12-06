@@ -1,0 +1,16 @@
+{
+  "about": "Written by claude-kit/shared/sync.mjs. These files are copies of masters in claude-kit/shared: change the master there and sync, never the copy here. CI runs `node .shared/check.mjs`.",
+  "repo": "bavan",
+  "files": [
+    {
+      "path": "site/assets/huddle-theme.js",
+      "master": "design/huddle-theme.js",
+      "sha256": "a35260fab53c0f5404e63d9880b1d7fa915fb66ef40297436dc5388bd0a6374f"
+    },
+    {
+      "path": "site/assets/huddle-mark.svg",
+      "master": "design/huddle-mark.svg",
+      "sha256": "8437753796f67d3c719e7e0dea577990b5cd5829f65d88b6506810bc575b26c2"
+    }
+  ]
+}
