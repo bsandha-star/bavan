@@ -34,9 +34,14 @@ export function check(appRoot) {
   return { count: manifest.files.length, problems };
 }
 
-// Run as a script? Compare real paths: Node resolves symlinks/junctions in import.meta.url but not in argv[1], and a
-// plain comparison would make the check exit 0 without checking anything when the path goes through a link.
-const isMain = () => { try { return !!process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url)); } catch { return false; } };
+// Run as a script? import.meta.main (Node 22.18+/24) says so directly. Older Node: compare real paths (Node resolves
+// symlinks/junctions in import.meta.url but not in argv[1]), then plain paths, so the check never exits 0 unchecked.
+const isMain = () => {
+  if (typeof import.meta.main === "boolean") return import.meta.main;
+  if (!process.argv[1]) return false;
+  const self = fileURLToPath(import.meta.url);
+  try { return fs.realpathSync(process.argv[1]) === fs.realpathSync(self); } catch { return path.resolve(process.argv[1]) === self; }
+};
 if (isMain()) {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
   const { count, problems } = check(root);
