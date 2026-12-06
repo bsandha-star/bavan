@@ -41,6 +41,7 @@ Work here follows the `/ship-it` flow without being asked (build → tests → b
   `vercel.json` the same for those hosts.
 - `.github/workflows/`: `pages.yml` publishes `site/` to `gh-pages` on push to `main`; `pr-tests.yml` checks every PR;
   `dns-check.yml` and `screenshot.yml` are manual diagnostics against the live domain.
+- Shared files (theme, tokens, logo mark, sign-in client/directory/test issuer, backup tools: see `.shared/manifest.json`) are copies of masters in claude-kit/shared: change the master there and run its `shared/sync.mjs`, never the copy here. CI runs `node .shared/check.mjs`.
 - `tests/` checks only (not published): `check_site.py`, `smoke.mjs`, `package.json` (Playwright pinned).
 
 ## Preview locally
