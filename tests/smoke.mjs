@@ -8,7 +8,7 @@
 // no sideways scrolling on the phone. Requests to other hosts (Google Fonts) are answered with an
 // empty response, so the test never touches the internet.
 // On index.html it also checks the seven products (each says who it is for), the film dialog, every product address (#product/<name>),
-// that the old Crew addresses (#crew, #product/crew) open the locked Huddle Copilot placeholder, and that no Crew clip is published,
+// that two retired addresses (#crew, #product/crew) open the locked placeholder at copilot/ and their clips are gone,
 // and that the old site's section links open the closest section. The site loads nothing from other hosts.
 import { createServer } from 'node:http';
 import { readFile, readdir, stat } from 'node:fs/promises';
@@ -95,7 +95,7 @@ try {
         check(await page.locator('#questions details').count() >= 4, `${where}: the practice questions are missing`);
         check((await page.locator('a.signin').first().getAttribute('href')) === 'https://app.huddle.dental', `${where}: the team sign-in does not point at the Huddle app`);
         check(!(await page.content()).includes('demoForm'), `${where}: the old demo form is back`);
-        // Crew is in private development (owner, 12 Dec 2026): no Crew section, link or tile on the homepage.
+        // Retired 12 Dec 2026 (owner): no section, link or tile for it on the homepage.
         check((await page.locator('#crew, a[href="#crew"], a[href="#product/crew"]').count()) === 0, `${where}: the homepage still shows or links to Crew`);
         check(!/\bCrew\b/.test(await page.locator('body').textContent()), `${where}: the homepage still names Crew`);
         // The film opens in a dialog with captions and closes again.

@@ -64,7 +64,7 @@ Run from the repo root. Open http://127.0.0.1:8080/ . Google Fonts load from the
   1366×900 (light) and phone 412×915 (dark): no console errors or exceptions, no missing files, no sideways scroll on
   the phone; on `index.html` the seven products (each with its "For ..." line) and four outcomes, the film dialog and its captions,
   all seven `#product/<name>` pages (sign-in, audience, three steps, own clip or RCM's sample card, Pulse's Live/Planned list)
-  and the old-site link redirects. Other hosts are stubbed,
+  the old-site link redirects, the two retired addresses opening `site/copilot/`, and their deleted clips returning 404. Other hosts are stubbed,
   so it needs no network. A video the browser stops loading on purpose (`net::ERR_ABORTED` on an `.mp4`) is not a failure.
   Windows without a Playwright browser: `PW_CHROMIUM="C:\Program Files\Google\Chrome\Application\chrome.exe" node smoke.mjs`.
 - Cloud sessions (Playwright's browser download is blocked): `cd tests && npm ci && PW_CHROMIUM=/opt/pw-browsers/chromium node smoke.mjs`.
