@@ -1,16 +1,16 @@
 # Huddle — marketing website
 
-Static marketing site for **Huddle** (huddle.dental): the owner-reviewed "Inside the practice" page with eight
-products (Workspace, Voice, Call Score, RCM, HR, Finance, Pulse, Crew), each saying who it is for, two illustrative
-Crew pilots, a film and questions. The copy says what is live, in pilot and planned; `CLAUDE.md` ("What this is") is
+Static marketing site for **Huddle** (huddle.dental): the owner-reviewed "Inside the practice" page with seven
+products (Workspace, Voice, Call Score, RCM, HR, Finance, Pulse), each saying who it is for, a film and questions.
+One product is in private development and is not described here; its old addresses open the locked placeholder `site/copilot/`. The copy says what is live, in pilot and planned; `CLAUDE.md` ("What this is") is
 the current description, so read it first.
 
 No build step. Everything lives in `site/`:
 
 | Path | What it is |
 | --- | --- |
-| `site/index.html` | The homepage (hero, platform, Crew pilots, outcomes, film, questions) |
-| `site/site.js` | The products (`apps = {...}`), product pages (`#product/<name>`), Crew pilots, film dialog, old-link redirects |
+| `site/index.html` | The homepage (hero, platform, outcomes, film, questions) |
+| `site/site.js` | The products (`apps = {...}`), product pages (`#product/<name>`), film dialog, old-link redirects |
 | `site/style.css` | All homepage styles |
 | `site/assets/mark.svg`, `brand.svg` | The Huddle brand kit v1 mark and lockup (don't redraw) |
 | `site/404.html` | Not-found page |

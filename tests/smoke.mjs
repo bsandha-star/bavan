@@ -7,7 +7,8 @@
 // phone (412x915, dark theme): no console errors, no uncaught exceptions, no broken local files,
 // no sideways scrolling on the phone. Requests to other hosts (Google Fonts) are answered with an
 // empty response, so the test never touches the internet.
-// On index.html it also checks the eight products (each says who it is for) and the Crew pilots, the film dialog, every product address (#product/<name>),
+// On index.html it also checks the seven products (each says who it is for), the film dialog, every product address (#product/<name>),
+// that two retired addresses (#crew, #product/crew) open the locked placeholder at copilot/ and their clips are gone,
 // and that the old site's section links open the closest section. The site loads nothing from other hosts.
 import { createServer } from 'node:http';
 import { readFile, readdir, stat } from 'node:fs/promises';
@@ -86,23 +87,17 @@ try {
       }
 
       if (file === 'index.html') {
-        // Home: the platform lists eight products, each saying who it is for; the outcomes and the questions are drawn, and nothing leaves the site.
-        check((await page.locator('#products a.prod').count()) === 8, `${where}: the platform should list eight products`);
+        // Home: the platform lists seven products, each saying who it is for; the outcomes and the questions are drawn, and nothing leaves the site.
+        check((await page.locator('#products a.prod').count()) === 7, `${where}: the platform should list seven products`);
         const noWho = await page.locator('#products a.prod').evaluateAll((as) => as.filter((a) => !/^For \S/.test(a.querySelector('.who')?.textContent.trim() || '')).map((a) => a.getAttribute('href')));
         check(noWho.length === 0, `${where}: products without a "For ..." audience line: ${noWho.join(', ')}`);
         check((await page.locator('.measureList .metric').count()) === 4, `${where}: the outcomes should list four measures`);
         check(await page.locator('#questions details').count() >= 4, `${where}: the practice questions are missing`);
         check((await page.locator('a.signin').first().getAttribute('href')) === 'https://app.huddle.dental', `${where}: the team sign-in does not point at the Huddle app`);
         check(!(await page.content()).includes('demoForm'), `${where}: the old demo form is back`);
-        // The Crew pilots: Tally by default, Penny on request, each three steps, and the replay button steps through them.
-        const crew = page.locator('#crew');
-        await crew.scrollIntoViewIfNeeded();
-        check(/Tally/.test(await page.locator('#agentTitle').textContent()), `${where}: the Tally pilot should show first`);
-        await page.locator('#agents button', { hasText: 'Penny' }).click();
-        check(/Penny/.test(await page.locator('#agentTitle').textContent()), `${where}: the Penny pilot did not open`);
-        await page.locator('#replay').click();
-        check(/Step 2 of 3/.test(await page.locator('#runSteps').textContent()), `${where}: the replay button does not move to step 2`);
-        check(/Illustrative run/.test(await crew.textContent()), `${where}: the Crew run is not labeled illustrative`);
+        // Retired 12 Dec 2026 (owner): no section, link or tile for it on the homepage.
+        check((await page.locator('#crew, a[href="#crew"], a[href="#product/crew"]').count()) === 0, `${where}: the homepage still shows or links to Crew`);
+        check(!/\bCrew\b/.test(await page.locator('body').textContent()), `${where}: the homepage still names Crew`);
         // The film opens in a dialog with captions and closes again.
         await page.locator('[data-film]').first().click();
         check(await page.locator('#film').evaluate((d) => d.open), `${where}: the film dialog did not open`);
@@ -110,7 +105,7 @@ try {
         await page.locator('#closeFilm').click();
         check(!(await page.locator('#film').evaluate((d) => d.open)), `${where}: the film dialog did not close`);
         // Every product page opens from its address, shows its sign-in and its three workflow steps, and back returns home.
-        for (const key of ['workspace', 'voice', 'callscore', 'rcm', 'hr', 'finance', 'pulse', 'crew']) {
+        for (const key of ['workspace', 'voice', 'callscore', 'rcm', 'hr', 'finance', 'pulse']) {
           await page.goto(`${BASE}/index.html#product/${key}`);
           await page.waitForSelector('#productPage:not([hidden]) h1', { timeout: 5000 }).catch(() => {});
           check(await page.locator('#productPage:not([hidden]) h1').count() === 1, `${where}: product page ${key} did not open`);
@@ -128,12 +123,7 @@ try {
             check(/sample data/i.test(await page.locator('#productPage .feature .clipStill').textContent()), `${where}: the rcm example is not labeled as sample data`);
           } else {
             check((await page.locator('#workflowMotion').getAttribute('src')) === `assets/${key}.mp4`, `${where}: product page ${key} does not play its own clip`);
-            // Only Crew carries the front-desk film (owner, 4 Dec 2026): one video with controls, its own file, and the page does not scroll sideways.
-            check((await page.locator('#productPage video').count()) === (key === 'crew' ? 2 : 1), `${where}: product page ${key} shows the wrong number of videos`);
-            if (key === 'crew') {
-              check((await page.locator('#crewFilm').getAttribute('src')) === 'assets/crew-front-desk.mp4', `${where}: the Crew film is not the front-desk video`);
-              check(await page.locator('#crewFilm').evaluate((v) => v.controls), `${where}: the Crew film has no controls`);
-            }
+            check((await page.locator('#productPage video').count()) === 1, `${where}: product page ${key} shows the wrong number of videos`);
           }
           if (key === 'pulse') {
             // Pulse lists what it reads from the other apps, each marked live or planned (only Finance is live today).
@@ -144,6 +134,17 @@ try {
         }
         await page.goBack();
         await page.waitForTimeout(200);
+        // The old Crew addresses open the locked placeholder, and the Crew clips are gone.
+        for (const old of ['crew', 'product/crew']) {
+          await page.goto(`${BASE}/index.html#${old}`);
+          await page.waitForURL(/\/copilot\/$/, { timeout: 5000 }).catch(() => {});
+          check(new URL(page.url()).pathname === '/copilot/', `${where}: #${old} should open /copilot/, got ${page.url()}`);
+          check(/Expertise, not automation\./.test(await page.locator('h1').textContent()), `${where}: the placeholder headline is wrong`);
+        }
+        for (const clip of ['assets/crew.mp4', 'assets/crew-front-desk.mp4']) {
+          const r = await page.request.get(`${BASE}/${clip}`);
+          check(r.status() === 404, `${where}: ${clip} is still published (HTTP ${r.status()})`);
+        }
         // Links from the old site open the closest section.
         for (const [old, want] of [['pricing', 'questions'], ['contact', 'questions'], ['products', 'platform'], ['security', 'questions']]) {
           await page.goto(`${BASE}/index.html#${old}`);
